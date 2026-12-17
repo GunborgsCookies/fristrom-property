@@ -707,7 +707,7 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px)}
           <fieldset>
             <legend>Kund</legend>
             <div class="frow">
-              <label class="full">Tidigare kunder<select id="kundval"><option value="">Välj sparad kund…</option></select></label>
+              <label class="full" hidden>Tidigare kunder<select id="kundval"><option value="">Välj sparad kund…</option></select></label>
               <label class="full">Namn<input id="k_namn" autocomplete="off" placeholder="Kundens namn"></label>
               <label class="full">Gatuadress<input id="k_adr" autocomplete="off"></label>
               <label class="full">Postnr och ort<input id="k_ort" autocomplete="off"></label>
@@ -755,7 +755,7 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px)}
             </div>
             <p class="help">Uthyrning av bostad är momsfri: välj 0 %.</p>
           </fieldset>
-          <fieldset class="hist">
+          <fieldset class="hist" hidden>
             <legend>Sparade fakturor</legend>
             <div id="hist"></div>
             <p class="help">Sparade fakturor kan inte tas bort eller skrivas över.</p>
@@ -1079,9 +1079,9 @@ document.addEventListener('submit',function(e){
   e.preventDefault();
   var m=f.querySelector('.fmsg'),tel=f.telefon.value.trim(),mail=f.epost.value.trim(),fel=f.getAttribute('name')==='felanmalan';
   if(!f.namn.value.trim()||(!tel&&!mail)||(fel&&(!f.adress.value.trim()||!f.beskrivning.value.trim()))){m.textContent=fel?'Fyll i namn, adress, en beskrivning av felet samt telefonnummer eller e-postadress.':'Fyll i ditt namn samt telefonnummer eller e-postadress.';return;}
-  var b=new URLSearchParams(new FormData(f));b.set('form-name',f.getAttribute('name'));
+  var b=new FormData(f);var nm=f.getAttribute('name');b.set('formular',nm);b.set('_subject',(nm==='felanmalan'?'Felanmälan':nm==='kontaktandring'?'Ändrade kontaktuppgifter':'Intresseanmälan')+' från hemsidan');if(f['bot-field']&&f['bot-field'].value)return;
   m.textContent='Skickar…';
-  fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:b.toString()}).then(function(r){
+  fetch('https://formspree.io/f/meakzyqv',{method:'POST',headers:{'Accept':'application/json'},body:b}).then(function(r){
     if(!r.ok)throw new Error('x');f.reset();m.textContent=f.getAttribute('data-ok')||'Tack för din anmälan. Vi kontaktar dig så snart vi kan.';
   }).catch(function(){m.textContent='Det gick inte att skicka just nu. Kontakta oss gärna direkt via telefon eller e-post.';});
 });
@@ -1607,9 +1607,9 @@ var LOGO_DARK='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAyAAAAEeCAYAAAByn3G
   var example=function(){return {nr:1001,kundnr:'101',datum:today(),villkor:30,erref:'',varref:'Niclas Friström',moms:0,k:{namn:'Exempelkund AB',adr:'Storgatan 1',ort:'123 45 Stockholm',org:''},rows:[{p:'Hyra januari 2027',b:'Lokal, Storgatan 1',a:'1',e:'mån',pr:'5000'}]};};
   function loadInvState(){
     C=Object.assign({},coDefault,store.get('fr_company',{}));
-    S=store.get('fr_draft',null)||example();
-    kunder=store.get('fr_kunder',[]);
-    fakturor=store.get('fr_fakturor',[]);
+    S=blank(store.get('fr_next',1001));
+    kunder=[];
+    fakturor=[];
   }
   loadInvState();
   $('logoDark').src=LOGO_DARK;$('logoLight').src=LOGO_LIGHT;
@@ -1667,7 +1667,6 @@ var LOGO_DARK='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAyAAAAEeCAYAAAByn3G
     $('s_net').textContent=kr(c.net);$('s_mlab').textContent='Moms '+Math.round(S.moms*100)+' %';$('s_moms').textContent=kr(c.moms);$('s_ore').textContent=kr(c.ore);$('s_tot').textContent=kr(c.tot);
     $('barTot').textContent=kr(c.tot);
     c.lines.forEach(function(l,i){var el=document.querySelector('[data-sum="'+i+'"]');if(el)el.textContent=kr(l.sum);});
-    store.set('fr_draft',S);
   }
   function ifit(){var w=$('stage').clientWidth,k=w/794;$('scaler').style.transform='scale('+k+')';$('stage').style.height=(1123*k)+'px';}
   if(window.ResizeObserver)new ResizeObserver(ifit).observe($('stage'));
@@ -1705,9 +1704,6 @@ var LOGO_DARK='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAyAAAAEeCAYAAAByn3G
   });
   async function makePdf(){
     if(!S.k.namn.trim()){say('imsg','Fyll i kundens namn först.');$('k_namn').focus();return;}
-    var prev=fakturor.filter(function(f){return String(f.nr)===String(S.nr);})[0];
-    var same=prev&&JSON.stringify(prev.snap)===JSON.stringify(S);
-    if(prev&&!same){say('imsg','Faktura nr '+S.nr+' är redan sparad och kan inte ersättas. Ändra fakturanumret eller tryck på Ny faktura.');$('nr').focus();return;}
     say('imsg','Skapar PDF…');
     try{
       await loadLibs();await document.fonts.ready;
@@ -1716,17 +1712,8 @@ var LOGO_DARK='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAyAAAAEeCAYAAAByn3G
       pdf.addImage(canvas.toDataURL('image/jpeg',0.94),'JPEG',0,0,210,297);
       var name='Faktura '+(S.nr||'')+' '+(S.k.namn||'').replace(/[^\p{L}\p{N} ._-]/gu,'').trim()+'.pdf';
       await saveFile(name,pdf.output('blob'));
-      var i=kunder.findIndex(function(k){return k.namn.toLowerCase()===S.k.namn.trim().toLowerCase();});
-      var rec={namn:S.k.namn.trim(),adr:S.k.adr,ort:S.k.ort,org:S.k.org,kundnr:S.kundnr};
-      if(i>=0)kunder[i]=rec;else kunder.push(rec);
-      store.set('fr_kunder',kunder);renderKunder();
-      if(!prev){
-        var c=calc();
-        fakturor.push({nr:S.nr,kund:S.k.namn.trim(),datum:S.datum,belopp:c.tot,betald:false,snap:JSON.parse(JSON.stringify(S))});
-        store.set('fr_fakturor',fakturor);renderHist();
-      }
       var n=parseInt(S.nr);if(n)store.set('fr_next',Math.max(store.get('fr_next',0),n+1));
-      say('imsg','Sparad. Kunden är sparad och nästa faktura får nr '+(n?n+1:'')+'. Tryck på Ny faktura när du vill börja på nästa.');
+      say('imsg','PDF:en är nedladdad. Inget om kunden eller fakturan sparas på sidan, så spara PDF:en själv. Nästa faktura får nr '+(n?n+1:'')+'. Tryck på Ny faktura när du vill börja på nästa.');
     }catch(e){say('imsg',e&&e.code==='declined'?'PDF:en sparades inte.':'Något gick fel när PDF:en skapades. Försök igen.');}
   }
   $('pdfBtn').addEventListener('click',makePdf);$('pdfBtn2').addEventListener('click',makePdf);
