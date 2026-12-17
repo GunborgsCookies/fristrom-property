@@ -589,6 +589,12 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px)}
 @media (hover:none){.detail .gsl{display:none}}
 @media (max-width:560px){.detail .gnav{width:38px;height:38px}.detail .gstrip .gt{flex-basis:96px}.detail .gstrip .gthumbs img{width:96px;height:72px}}
 @media (max-width:560px){.detail h1{font-size:30px;overflow-wrap:anywhere}}
+
+.consentck{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.4;margin-top:8px}
+.consentck input{margin-top:3px;flex:none}
+.cinfo{margin:4px 0 12px;font-size:13px;color:var(--muted,#6b7280)}
+.cinfo summary{cursor:pointer;width:max-content;max-width:100%;text-decoration:underline;text-underline-offset:3px}
+.cinfo p{margin:6px 0 0;line-height:1.45}
 </style>
 
 <header class="top">
@@ -847,7 +853,7 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px)}
       <p><b>Rättslig grund:</b> fullgörande av avtal och rättslig förpliktelse (artikel 6.1 b och c).<br><b>Lagringstid:</b> sju år efter utgången av det kalenderår då räkenskapsåret avslutades, enligt bokföringslagen.</p>
 
       <h2>Vem får ta del av uppgifterna?</h2>
-      <p>Vi lämnar inte ut uppgifter för marknadsföring. Uppgifter kan hanteras av leverantörer som hjälper oss att driva webbplatsen och verksamheten, och som endast får behandla dem enligt våra instruktioner. Det gäller Netlify (drift av webbplatsen och mottagning av formulär), vår e-posttjänst och vår redovisningsbyrå, om vi anlitar en. Sker en överföring av uppgifter utanför EU/EES görs den med stöd av lämpliga skyddsåtgärder enligt dataskyddsförordningen.</p>
+      <p>Vi lämnar inte ut uppgifter för marknadsföring. Uppgifter kan hanteras av leverantörer som hjälper oss att driva webbplatsen och verksamheten, och som endast får behandla dem enligt våra instruktioner. Det gäller GitHub (drift av webbplatsen) och Formspree (mottagning av formulär), vår e-posttjänst och vår redovisningsbyrå, om vi anlitar en. Sker en överföring av uppgifter utanför EU/EES görs den med stöd av lämpliga skyddsåtgärder enligt dataskyddsförordningen.</p>
 
       <h2>Cookies och spårning</h2>
       <p>Webbplatsen använder inga cookies och ingen statistik- eller spårningstjänst. Webbplatsen hämtar typsnitt från Google Fonts. Då skickas din IP-adress till Google.</p>
@@ -883,7 +889,7 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px)}
         <label>Beskrivning<textarea name="beskrivning" placeholder="Vad har hänt, var i bostaden och när upptäckte du det?"></textarea></label>
         <label class="ck"><input type="checkbox" name="tillstand" value="ja"> Ni får komma in i bostaden även om jag inte är hemma</label>
         <p class="hp" aria-hidden="true"><label>Lämna tomt<input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-        <p class="consent">Vi använder uppgifterna för att åtgärda felet. Läs mer i vår <a href="#integritet">integritetspolicy</a>.</p>
+        <label class="ck consentck"><input type="checkbox" name="samtycke" value="ja" required> Jag godkänner att Friström Property AB använder mina uppgifter för att åtgärda felet.</label><details class="cinfo"><summary>Så används dina uppgifter</summary><p>Vi använder dina uppgifter för att åtgärda felet. Vi lämnar inte ut dem för marknadsföring. Du kan när som helst be oss rätta eller ta bort dem. <a href="#integritet" target="_blank" rel="noopener">Läs hela integritetspolicyn</a></p></details>
         <button class="btn" type="submit">Skicka felanmälan</button><div class="fmsg" role="status"></div>
       </form>
 
@@ -916,7 +922,7 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px)}
         <label>Adress och lägenhet<input name="adress" autocomplete="street-address"></label>
         <div class="two"><label>Nytt telefonnummer<input name="telefon" type="tel" autocomplete="tel"></label><label>Ny e-post<input name="epost" type="email" autocomplete="email"></label></div>
         <p class="hp" aria-hidden="true"><label>Lämna tomt<input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-        <p class="consent">Vi använder uppgifterna för att kunna kontakta dig som hyresgäst. Läs mer i vår <a href="#integritet">integritetspolicy</a>.</p>
+        <label class="ck consentck"><input type="checkbox" name="samtycke" value="ja" required> Jag godkänner att Friström Property AB använder mina uppgifter för att kunna kontakta dig som hyresgäst.</label><details class="cinfo"><summary>Så används dina uppgifter</summary><p>Vi använder dina uppgifter för att kunna kontakta dig som hyresgäst. Vi lämnar inte ut dem för marknadsföring. Du kan när som helst be oss rätta eller ta bort dem. <a href="#integritet" target="_blank" rel="noopener">Läs hela integritetspolicyn</a></p></details>
         <button class="btn" type="submit">Skicka</button><div class="fmsg" role="status"></div>
       </form>
     </div>
@@ -1091,13 +1097,14 @@ function interestHtml(l){
     '<div class="two"><label>Telefon<input name="telefon" type="tel" autocomplete="tel"></label><label>E-post<input name="epost" type="email" autocomplete="email"></label></div>'+
     '<label>Meddelande (valfritt)<textarea name="meddelande"></textarea></label>'+
     '<p class="hp" aria-hidden="true"><label>Lämna tomt<input name="bot-field" tabindex="-1" autocomplete="off"></label></p>'+
-    '<p class="consent">Vi använder uppgifterna för att svara dig. Läs mer i vår <a href="#integritet">integritetspolicy</a>.</p>'+
+    '<label class="ck consentck"><input type="checkbox" name="samtycke" value="ja" required> Jag godkänner att Friström Property AB använder mina uppgifter för att svara dig.</label><details class="cinfo"><summary>Så används dina uppgifter</summary><p>Vi använder dina uppgifter för att svara dig. Vi lämnar inte ut dem för marknadsföring. Du kan när som helst be oss rätta eller ta bort dem. <a href="#integritet" target="_blank" rel="noopener">Läs hela integritetspolicyn</a></p></details>'+
     '<button class="btn" type="submit">Skicka intresseanmälan</button><div class="fmsg" role="status"></div></form>';
 }
 document.addEventListener('submit',function(e){
   var f=e.target;if(!f.classList||!f.classList.contains('interest'))return;
   e.preventDefault();
-  var m=f.querySelector('.fmsg'),tel=f.telefon.value.trim(),mail=f.epost.value.trim(),fel=f.getAttribute('name')==='felanmalan';
+  var m=f.querySelector('.fmsg');if(f.samtycke&&!f.samtycke.checked){m.textContent='Kryssa i rutan för att godkänna att vi använder uppgifterna.';return;}
+  var tel=f.telefon.value.trim(),mail=f.epost.value.trim(),fel=f.getAttribute('name')==='felanmalan';
   if(!f.namn.value.trim()||(!tel&&!mail)||(fel&&(!f.adress.value.trim()||!f.beskrivning.value.trim()))){m.textContent=fel?'Fyll i namn, adress, en beskrivning av felet samt telefonnummer eller e-postadress.':'Fyll i ditt namn samt telefonnummer eller e-postadress.';return;}
   var b=new FormData(f);var nm=f.getAttribute('name');b.set('formular',nm);b.set('_subject',(nm==='felanmalan'?'Felanmälan':nm==='kontaktandring'?'Ändrade kontaktuppgifter':'Intresseanmälan')+' från hemsidan');if(f['bot-field']&&f['bot-field'].value)return;
   m.textContent='Skickar…';
