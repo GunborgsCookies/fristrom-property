@@ -306,8 +306,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .card.done .price{color:var(--muted)}
 footer .adm{color:inherit;opacity:.55;text-decoration:none}
 footer .adm:hover{opacity:1;text-decoration:underline}
-#admin .pub label.gh-rem{display:flex;flex-direction:row;justify-content:flex-start;align-items:center;gap:10px;font-size:15px;font-weight:400}
-#admin .pub input[type=checkbox]{width:20px;height:20px;min-width:20px;flex:none;margin:0;padding:0}
+#admin label.gh-rem{display:flex;flex-direction:row;justify-content:flex-start;align-items:center;gap:10px;font-size:15px;font-weight:400}
+#admin label.gh-rem input[type=checkbox]{width:20px;height:20px;min-width:20px;flex:none;margin:0;padding:0}
+
+#admin #a-login{margin-top:28px}
+#admin #a-login h2{margin:0}
 
 /* ===== Mindre blått: neutral grund, marinblått bara i sidhuvud och sidfot ===== */
 :root{--bg:#F6F5F2;--surface:#FFFFFF;--fg:#1D2127;--muted:#5F666F;--line:#E1DED7;--map:#E7E4DD;--ph:#E4E0D8;--phfg:#7A7468;--ink:#1D2127;--on-ink:#FFFFFF;--hero:#161B21}
@@ -586,7 +589,18 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px)}
   <div class="wrap">
     <div class="a-top">
       <div><div class="eyebrow" style="margin-top:0">Admin</div><h1>Friström admin</h1></div>
-      <a class="back" href="#objekt">← Till hemsidan</a>
+      <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap"><button type="button" id="al-out" class="link" hidden>Logga ut</button><a class="back" href="#objekt">← Till hemsidan</a></div>
+    </div>
+    <div id="a-login" hidden>
+      <h2>Logga in</h2>
+      <p class="help" style="font-size:15px;margin-top:8px">Admin är bara för Friström. Klistra in din GitHub-nyckel för att logga in. Nyckeln kontrolleras mot GitHub och skickas inte någon annanstans.</p>
+      <div class="a-bar" style="flex-direction:column;align-items:stretch;gap:10px;max-width:520px">
+        <label for="al-token" style="font-weight:600">GitHub-nyckel</label>
+        <input type="password" id="al-token" autocomplete="off" spellcheck="false" placeholder="github_pat_…">
+        <label class="gh-rem"><input type="checkbox" id="al-rem"> Kom ihåg mig på den här enheten</label>
+        <div><button type="button" id="al-go" class="solid">Logga in</button></div>
+        <p id="al-msg" class="help" role="status" style="font-size:15px"></p>
+      </div>
     </div>
     <p class="a-note">Här lägger du upp annonser, ändrar priser och gör fakturor. Uppgifterna sparas i den här webbläsaren, så ta en säkerhetskopia ibland.</p>
     <div class="a-tabs" role="navigation" aria-label="Admin">
@@ -1385,6 +1399,11 @@ var LOGO_DARK='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAyAAAAEeCAYAAAByn3G
   /* ---------- flikar ---------- */
   function showAdmin(h){
     $('start').hidden=true;$('detalj').hidden=true;$('admin').hidden=false;
+    var inn=!!ghTok();
+    $('a-login').hidden=inn;$('al-out').hidden=!inn;
+    var nt=document.querySelector('#admin .a-note');if(nt)nt.hidden=!inn;
+    var nv=document.querySelector('#admin .a-tabs');if(nv)nv.hidden=!inn;
+    if(!inn){['objekt','fakt','kopia'].forEach(function(k){$('p-'+k).hidden=true;});window.scrollTo(0,0);return;}
     var tab=h==='admin-fakturor'?'fakt':(h==='admin-kopia'?'kopia':'objekt');
     ['objekt','fakt','kopia'].forEach(function(k){
       $('p-'+k).hidden=(k!==tab);
@@ -1743,6 +1762,7 @@ var LOGO_DARK='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAyAAAAEeCAYAAAByn3G
   var GH={repo:'GunborgsCookies/fristrom-property',branch:'main',file:'listings.json'};
   function ghTok(){try{return localStorage.getItem('fr_gh')||sessionStorage.getItem('fr_gh')||'';}catch(e){return '';}}
   function ghSet(t,rem){try{localStorage.removeItem('fr_gh');sessionStorage.removeItem('fr_gh');(rem?localStorage:sessionStorage).setItem('fr_gh',t);}catch(e){}}
+  function ghClear(){try{localStorage.removeItem('fr_gh');sessionStorage.removeItem('fr_gh');}catch(e){}}
   function ghUi(){var t=ghTok();$('gh-in').hidden=!!t;$('gh-ok').hidden=!t;}
   function b64u(s){var b=new TextEncoder().encode(s),r='',i;for(i=0;i<b.length;i+=32768)r+=String.fromCharCode.apply(null,b.subarray(i,i+32768));return btoa(r);}
   async function ghPublish(){
@@ -1757,6 +1777,7 @@ var LOGO_DARK='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAyAAAAEeCAYAAAByn3G
       var hd={'Authorization':'Bearer '+tok,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'};
       var sha;
       var g=await fetch(url+'?ref='+GH.branch+'&t='+upd,{headers:hd,cache:'no-store'});
+      if(g.status===401){ghClear();showAdmin(location.hash.slice(1));return;}
       if(g.status===401||g.status===403){say('gh-msg','Nyckeln fungerar inte. Den kan ha gått ut eller sakna rätt att ändra filer i projektet. Skapa en ny nyckel på GitHub och försök igen.');return;}
       if(g.ok){sha=(await g.json()).sha;}
       var body={message:'Uppdaterade annonser',content:b64u(JSON.stringify(data)),branch:GH.branch};
@@ -1771,7 +1792,24 @@ var LOGO_DARK='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAyAAAAEeCAYAAAByn3G
     finally{btn.disabled=false;}
   }
   $('gh-pub').addEventListener('click',ghPublish);
-  $('gh-out').addEventListener('click',function(){try{localStorage.removeItem('fr_gh');sessionStorage.removeItem('fr_gh');}catch(e){}ghUi();say('gh-msg','Du är utloggad.');});
+  function doOut(){ghClear();ghUi();say('al-msg','Du är utloggad.');showAdmin(location.hash.slice(1));}
+  $('gh-out').addEventListener('click',doOut);$('al-out').addEventListener('click',doOut);
+  async function doLogin(){
+    var t=$('al-token').value.trim();
+    if(!t){say('al-msg','Klistra in din GitHub-nyckel.');return;}
+    var b=$('al-go');b.disabled=true;say('al-msg','Kontrollerar …');
+    try{
+      var r=await fetch('https://api.github.com/repos/'+GH.repo,{headers:{'Authorization':'Bearer '+t,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'},cache:'no-store'});
+      if(r.status===401||r.status===403||r.status===404){say('al-msg','Nyckeln fungerar inte. Kontrollera att du kopierat hela nyckeln och att den inte har gått ut.');return;}
+      if(!r.ok){say('al-msg','Det gick inte att kontrollera nyckeln (felkod '+r.status+'). Försök igen.');return;}
+      var j=await r.json();
+      if(!(j&&j.permissions&&j.permissions.push)){say('al-msg','Nyckeln saknar rätt att ändra filer i projektet. Den ska ha Contents: Read and write för fristrom-property.');return;}
+      ghSet(t,$('al-rem').checked);$('al-token').value='';say('al-msg','');ghUi();showAdmin(location.hash.slice(1)||'admin');
+    }catch(e){say('al-msg','Det gick inte att nå GitHub. Kontrollera uppkopplingen och försök igen.');}
+    finally{b.disabled=false;}
+  }
+  $('al-go').addEventListener('click',doLogin);
+  $('al-token').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();doLogin();}});
   ghUi();
 
   /* ---------- hämta publicerade annonser (alla besökare) ---------- */
