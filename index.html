@@ -568,6 +568,8 @@ footer .fc a.adm{color:var(--muted)}
 }
 html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px)}
 @media (max-width:760px){html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 48px)}}
+.detail .gmain img.port{aspect-ratio:3/4;max-height:78vh;object-fit:contain;background:#fff}
+.detail .gthumbs img.port{object-fit:contain;background:#fff}
 </style>
 
 <header class="top">
@@ -1085,6 +1087,7 @@ document.addEventListener('submit',function(e){
     if(!r.ok)throw new Error('x');f.reset();m.textContent=f.getAttribute('data-ok')||'Tack för din anmälan. Vi kontaktar dig så snart vi kan.';
   }).catch(function(){m.textContent='Det gick inte att skicka just nu. Kontakta oss gärna direkt via telefon eller e-post.';});
 });
+document.addEventListener('load',function(e){var t=e.target;if(!t||t.tagName!=='IMG'||!t.closest||!t.closest('.gmain,.gthumbs'))return;if(t.naturalHeight>t.naturalWidth*1.1)t.classList.add('port');else t.classList.remove('port');},true);
 function pageKey(l){return l.example?'':(l.slug||l.id||'');}
 function card(l){
   var rent=l.type==='rent',st=l.state||'active',key=pageKey(l);
