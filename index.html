@@ -312,6 +312,10 @@ footer .adm:hover{opacity:1;text-decoration:underline}
 #admin #a-login{margin-top:28px}
 #admin #a-login h2{margin:0}
 
+#admin .a-info{margin:16px 0 0;padding:14px 18px;background:#F1E9D9;color:#1D2127;font-size:14px;line-height:1.5;max-width:70ch}
+#admin .a-info strong{display:block;font-size:15px;margin-bottom:4px}
+#admin .a-info p{margin:6px 0 0}
+
 /* ===== Mindre blått: neutral grund, marinblått bara i sidhuvud och sidfot ===== */
 :root{--bg:#F6F5F2;--surface:#FFFFFF;--fg:#1D2127;--muted:#5F666F;--line:#E1DED7;--map:#E7E4DD;--ph:#E4E0D8;--phfg:#7A7468;--ink:#1D2127;--on-ink:#FFFFFF;--hero:#161B21}
 .photo,#admin .orow .th,#admin .imgbox .th,.dph{background:var(--ph)}
@@ -610,16 +614,14 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px)}
     </div>
     <div id="a-login" hidden>
       <h2>Logga in</h2>
-      <p class="help" style="font-size:15px;margin-top:8px">Admin är bara för Friström. Klistra in din GitHub-nyckel för att logga in. Nyckeln kontrolleras mot GitHub och skickas inte någon annanstans.</p>
-      <div class="a-bar" style="flex-direction:column;align-items:stretch;gap:10px;max-width:520px">
-        <label for="al-token" style="font-weight:600">GitHub-nyckel</label>
-        <input type="password" id="al-token" autocomplete="off" spellcheck="false" placeholder="github_pat_…">
-        <label class="gh-rem"><input type="checkbox" id="al-rem"> Kom ihåg mig på den här enheten</label>
+      <div class="a-bar" style="flex-direction:column;align-items:stretch;gap:12px;max-width:420px;margin-top:16px">
+        <input type="password" id="al-token" autocomplete="off" spellcheck="false" placeholder="Nyckel" aria-label="Nyckel">
+        <label class="gh-rem"><input type="checkbox" id="al-rem"> Kom ihåg mig</label>
         <div><button type="button" id="al-go" class="solid">Logga in</button></div>
-        <p id="al-msg" class="help" role="status" style="font-size:15px"></p>
+        <p id="al-msg" class="help" role="status" style="font-size:15px;margin:0"></p>
       </div>
     </div>
-    <p class="a-note">Här lägger du upp annonser, ändrar priser och gör fakturor. Uppgifterna sparas i den här webbläsaren, så ta en säkerhetskopia ibland.</p>
+    <p class="a-note">Här lägger du upp annonser och gör fakturor.</p>
     <div class="a-tabs" role="navigation" aria-label="Admin">
       <a href="#admin" id="t-objekt">Objekt</a>
       <a href="#admin-fakturor" id="t-fakt">Fakturor</a>
@@ -718,6 +720,7 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px)}
         <div><h2>Faktura</h2><p class="a-note" id="topNamn" style="margin-top:2px"></p></div>
         <div class="a-bar" style="margin:0"><button type="button" id="nyBtn">Ny faktura</button><button type="button" class="solid" id="pdfBtn">Spara som PDF</button></div>
       </div>
+      <div class="a-info" role="note"><strong>Inget sparas på hemsidan</strong><p>Fyll i fakturan och tryck "Spara som PDF". Filen laddas ner till din enhet. Uppgifter om kunden och fakturan sparas inte på hemsidan, så spara PDF:en själv. Enligt bokföringslagen ska fakturor normalt sparas i sju år.</p><p>Fakturanumret räknas upp i den här webbläsaren. Rensar du webbläsarens data börjar det om på 1001, så kolla numret innan du skickar.</p></div>
       <p class="a-msg" id="imsg" role="status"></p>
       <div class="agrid">
         <div class="side">
@@ -1261,7 +1264,7 @@ coin:'<circle cx="12" cy="12" r="9"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.
 function ic(n){return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICN[n]||ICN.check)+'</svg>';}
 function icFor(k){
   k=String(k).toLowerCase();
-  var m=[['uppvärm','flame'],['garage','car'],['uppfart','car'],['parker','car'],['internet','wifi'],['bredband','wifi'],['kök','fork'],['bad','drop'],['dusch','drop'],['husdjur','paw'],['rök','nosmoke'],['hyra inkl','coin'],['hyresperiod','clock'],['inflytt','key'],['renover','tool'],['hyresvärd','user'],['objekt','hash'],['tillgänglig','cal'],['publicerad','cal'],['byggt','home'],['bostadstyp','home'],['våning','layers'],['plats','pin']];
+  var m=[['bastu','flame'],['uppvärm','flame'],['garage','car'],['uppfart','car'],['parker','car'],['internet','wifi'],['bredband','wifi'],['kök','fork'],['bad','drop'],['dusch','drop'],['husdjur','paw'],['rök','nosmoke'],['hyra inkl','coin'],['hyresperiod','clock'],['inflytt','key'],['renover','tool'],['hyresvärd','user'],['objekt','hash'],['tillgänglig','cal'],['publicerad','cal'],['byggt','home'],['bostadstyp','home'],['våning','layers'],['plats','pin']];
   for(var i=0;i<m.length;i++){if(k.indexOf(m[i][0])>-1)return m[i][1];}
   return 'check';
 }
@@ -1275,7 +1278,7 @@ function keyHtml(l){
   if(l.built)k.push([l.built,'byggt','home']);
   return k.length?'<div class="bento">'+k.map(function(x,i){return '<div class="bt t'+(i%5+1)+'">'+ic(x[2])+'<strong>'+esc(x[0])+'</strong><span>'+x[1]+'</span></div>';}).join('')+'</div>':'';
 }
-var AMEN=/^(uppvärmning|garage|uppfart|parkering|internet|kök|badrum|tvätt|balkong|terrass|hiss|förråd|husdjur|rökning|hyra inkluderar)/i;
+var AMEN=/^(uppvärmning|bastu|garage|uppfart|parkering|internet|kök|badrum|tvätt|balkong|terrass|hiss|förråd|husdjur|rökning|hyra inkluderar)/i;
 function amenHtml(l){
   var am=detailRows(l).filter(function(f){return AMEN.test(f[0]);});
   if(!am.length)return '';
@@ -1810,10 +1813,10 @@ var LOGO_DARK='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAyAAAAEeCAYAAAByn3G
     var b=$('al-go');b.disabled=true;say('al-msg','Kontrollerar …');
     try{
       var r=await fetch('https://api.github.com/repos/'+GH.repo,{headers:{'Authorization':'Bearer '+t,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'},cache:'no-store'});
-      if(r.status===401||r.status===403||r.status===404){say('al-msg','Nyckeln fungerar inte. Kontrollera att du kopierat hela nyckeln och att den inte har gått ut.');return;}
+      if(r.status===401||r.status===403||r.status===404){say('al-msg','Fel nyckel.');return;}
       if(!r.ok){say('al-msg','Det gick inte att kontrollera nyckeln (felkod '+r.status+'). Försök igen.');return;}
       var j=await r.json();
-      if(!(j&&j.permissions&&j.permissions.push)){say('al-msg','Nyckeln saknar rätt att ändra filer i projektet. Den ska ha Contents: Read and write för fristrom-property.');return;}
+      if(!(j&&j.permissions&&j.permissions.push)){say('al-msg','Nyckeln saknar behörighet.');return;}
       ghSet(t,$('al-rem').checked);$('al-token').value='';say('al-msg','');ghUi();showAdmin(location.hash.slice(1)||'admin');
     }catch(e){say('al-msg','Det gick inte att nå GitHub. Kontrollera uppkopplingen och försök igen.');}
     finally{b.disabled=false;}
