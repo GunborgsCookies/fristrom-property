@@ -1252,7 +1252,8 @@ function icFor(k){
 }
 function keyHtml(l){
   var k=[];
-  if(l.rooms!=null)k.push([l.rooms,'rum','rum']);
+  var sv=(l.extra||[]).filter(function(x){return String(x[0]).toLowerCase()==='sovrum'&&/^\d+$/.test(String(x[1]).trim());})[0];
+  if(sv)k.push([String(sv[1]).trim(),'sovrum','rum']);else if(l.rooms!=null)k.push([l.rooms,'rum','rum']);
   if(l.size!=null)k.push([l.size+' m²','boarea','area']);
   if(l.plot)k.push([String(l.plot).replace(/\s*tomt\s*$/i,''),'tomt','tomt']);
   if(l.from)k.push([l.from,'ledig från','cal']);
