@@ -720,6 +720,11 @@ footer .soc:hover .socic,footer .soc:focus-visible .socic{background:none;border
 footer .fc a.soc{gap:8px}
 @media (max-width:760px){footer .fcols{grid-template-columns:1fr;gap:28px}}
 footer .soc .socic{margin-left:-6px}
+
+.backrow{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.cplink{display:inline-flex;gap:6px;align-items:center;background:none;border:0;color:#6b7280;font:500 14px/1 inherit;font-family:inherit;cursor:pointer;padding:6px 0}
+.cplink:hover{color:var(--brass,#b08d57)}
+.cplink:focus-visible{outline:2px solid #b08d57;outline-offset:3px}
 </style>
 
 <header class="top">
@@ -1468,6 +1473,9 @@ function factRows(l){
   if(l.where)r.push(['Plats',l.where]);
   return r.concat(l.extra||[]);
 }
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.cplink');if(!b)return;var u='https://xn--fristrm-f1a.se/'+b.getAttribute('data-slug'),sp=b.querySelector('span');function ok(){sp.textContent='Kopierad ✓';setTimeout(function(){sp.textContent='Kopiera länk';},2200);}
+function fb(){var t=document.createElement('textarea');t.value=u;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();try{document.execCommand('copy');ok();}catch(x){prompt('Kopiera länken:',u);}document.body.removeChild(t);}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(ok,fb);}else fb();});
 function showDetail(l){
   var rent=l.type==='rent',st=l.state||'active';
   var price=priceText(l,true);
@@ -1478,7 +1486,7 @@ function showDetail(l){
   var pic=GAL.length?'<div class="gl"><div class="gm"><button type="button" class="gmain" aria-label="Förstora bilden"><img id="gmain" src="'+esc(GAL[0])+'" alt="'+esc(l.title)+'"></button>'+(GAL.length>1?'<button type="button" class="gnav gp" aria-label="Föregående bild">‹</button><button type="button" class="gnav gn" aria-label="Nästa bild">›</button><span class="gcount" aria-hidden="true">'+GAL.length+' bilder</span>':'')+'</div>'+(GAL.length>1?'<div class="gstrip"><button type="button" class="gsl gsp" aria-label="Bläddra bakåt">‹</button><div class="gthumbs" role="list">'+GAL.map(function(u,i){return '<button type="button" class="gt'+(i?'':' on')+'" data-g="'+i+'" aria-label="Visa bild '+(i+1)+'"><img src="'+esc(u)+'" alt="" loading="lazy"></button>';}).join('')+'</div><button type="button" class="gsl gsn" aria-label="Bläddra framåt">›</button></div>':'')+'</div>':'<div class="dph">'+HOUSE+'</div>';
   var lab=stateLabel(l);
   var el=document.getElementById('detalj');
-  el.innerHTML='<div class="wrap"><a class="back" href="#objekt">← Alla bostäder</a>'+
+  el.innerHTML='<div class="wrap"><div class="backrow"><a class="back" href="#objekt">← Alla bostäder</a>'+(l.state!=='draft'&&!l.example?'<button type="button" class="cplink" data-slug="'+esc(l.slug||l.id)+'"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><span>Kopiera länk</span></button>':'')+'</div>'+
     '<div class="eyebrow" style="margin-top:22px">'+lab+(st==='draft'?' · utkast':'')+'</div>'+
     '<h1>'+esc(l.title)+'</h1><p class="addr">'+esc(l.address&&l.title.indexOf(l.address)<0?l.address+', ':'')+esc(l.where)+'</p>'+
     pic+keyHtml(l)+
