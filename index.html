@@ -1995,7 +1995,7 @@ var LOGO_DARK='img-e4b5486d36.png',LOGO_LIGHT='img-f912b2d308.png';
     for(var i=0;i<pub.length;i++){
       var l=pub[i],key=pageKeyOf(l),sig=pageSig(l),cur=null;
       try{var r=await fetch(key+'.html?t='+Date.now(),{cache:'no-store'});if(r.ok){var tx=await r.text();if(/<title>/.test(tx)&&/rel="canonical"/.test(tx))cur=tx;}}catch(e){}
-      if(cur){var mk=cur.match(/<!--fr:([a-z0-9]+)-->/);if(!mk||mk[1]===sig)continue;}
+      if(cur){var mk=cur.match(/<!--fr:([a-z0-9]+)-->/);if(mk&&mk[1]===sig)continue;}
       if(base==null){var br=await fetch('index.html?t='+Date.now(),{cache:'no-store'});if(!br.ok)throw new Error('index');base=await br.text();}
       var og=await ogJpegB64(l);
       await ghPut('og-'+key+'.jpg',og,'Delningsbild för '+l.title,hd);
