@@ -1568,6 +1568,14 @@ var LOGO_DARK='img-e4b5486d36.png',LOGO_LIGHT='img-f912b2d308.png';
 
   /* ---------- objekt ---------- */
   var lastOk=true,oEditing='',oImg={image:'',before:'',gallery:[]},oType='sale',pickTarget='image';
+  function mkSlug(t,id){
+    var b=String(t||'').toLowerCase().replace(/[åä]/g,'a').replace(/ö/g,'o').replace(/é/g,'e').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40);
+    if(!b)return id;
+    var s=b,n=2;
+    function taken(v){return LISTINGS.some(function(x){return x.id!==id&&(x.slug||x.id)===v;})||['index','admin','l','og-image','sitemap','robots','listings'].indexOf(v)>=0;}
+    while(taken(s))s=b+'-'+(n++);
+    return s;
+  }
   function persist(){
     DATA_UPDATED=Date.now();
     var ok=store.set(STORE_KEY,{updated:DATA_UPDATED,listings:LISTINGS.map(serListing)});
@@ -1641,7 +1649,7 @@ var LOGO_DARK='img-e4b5486d36.png',LOGO_LIGHT='img-f912b2d308.png';
     if(!city){say('o-msg','Välj en ort, den används för kartan.');$('o_city').focus();return null;}
     var idx=-1;LISTINGS.forEach(function(x,i){if(x.id===oEditing)idx=i;});
     var old=idx>=0?LISTINGS[idx]:null,id=old?old.id:'o'+Date.now().toString(36);
-    var obj={id:id,slug:(old&&old.slug)||id,type:oType,state:$('o_state').value,title:title,city:city,
+    var obj={id:id,slug:(old&&old.slug)||mkSlug(title,id),type:oType,state:$('o_state').value,title:title,city:city,
       where:$('o_where').value.trim()||city,address:$('o_address').value.trim(),price:numOrNull($('o_price').value),
       size:numOrNull($('o_size').value),rooms:numOrNull($('o_rooms').value,true),plot:$('o_plot').value.trim(),nr:$('o_nr').value.trim(),from:$('o_from').value,built:$('o_built').value.trim(),floor:$('o_floor').value.trim(),until:$('o_until').value,
       status:$('o_status').value.trim(),desc:$('o_desc').value.trim(),image:oImg.image,before:oImg.before,gallery:oImg.gallery,extra:parseExtra($('o_extra').value)};
@@ -1694,7 +1702,7 @@ var LOGO_DARK='img-e4b5486d36.png',LOGO_LIGHT='img-f912b2d308.png';
       old=null;LISTINGS.forEach(function(x){if(x.id===oEditing)old=x;});
     var facts=[];if(size!=null)facts.push(size+' m²');if(rooms!=null)facts.push(rooms+' rum');if(plot)facts.push(plot);
     var first=(desc.match(/^[^.!?]*[.!?]/)||[desc])[0].trim();
-    var slug=old&&old.slug&&FB_PAGES[old.slug]?old.slug:'';
+    var slug=old&&old.slug&&!old.example&&old.state!=='draft'?old.slug:'';
     var rent=oType==='rent';
     var rows=['Nu kan vi visa: '+(title||'ny bostad')+(where?', '+where:'')+'.',''];
     if(facts.length)rows.push(facts.join(' · '));
@@ -1929,6 +1937,77 @@ var LOGO_DARK='img-e4b5486d36.png',LOGO_LIGHT='img-f912b2d308.png';
   function ghClear(){try{localStorage.removeItem('fr_gh');sessionStorage.removeItem('fr_gh');}catch(e){}}
   function ghUi(){var t=ghTok();$('gh-in').hidden=!!t;$('gh-ok').hidden=!t;}
   function b64u(s){var b=new TextEncoder().encode(s),r='',i;for(i=0;i<b.length;i+=32768)r+=String.fromCharCode.apply(null,b.subarray(i,i+32768));return btoa(r);}
+
+  /* ---------- delningssidor (egen länk + förhandsbild per annons) ---------- */
+  var SITE='https://xn--fristrm-f1a.se';
+  function hsh(str){var h=5381,i;for(i=0;i<str.length;i++)h=((h<<5)+h+str.charCodeAt(i))|0;return (h>>>0).toString(36);}
+  function loadImg(src){return new Promise(function(res,rej){var im=new Image();im.onload=function(){res(im);};im.onerror=function(){rej(new Error('bild'));};im.src=src;});}
+  function pageMeta(l){
+    var title=l.title+' – Friström';
+    var bits=[l.where||l.city];
+    var f=[];if(l.size!=null)f.push(l.size+' m²');if(l.rooms!=null)f.push(l.rooms+' rum');if(l.plot)f.push(l.plot);
+    var d=(l.where||l.city)+'.'+(f.length?' '+f.join(', ')+'.':'')+(l.status?' '+l.status+'.':'')+' Anmäl intresse hos Friström.';
+    return {title:title,desc:d};
+  }
+  function pageKeyOf(l){return l.slug||l.id;}
+  function pageSig(l){return hsh(JSON.stringify([l.title,l.where,l.city,l.size,l.rooms,l.plot,l.status,l.type,(l.image||'').length,hsh(l.image||'')]));}
+  async function ogJpegB64(l){
+    var W=1200,H=630,bar=118,c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');
+    x.fillStyle='#0B2240';x.fillRect(0,0,W,H);
+    if(l.image){
+      var im=await loadImg(l.image);var sc=Math.max(W/im.width,(H-bar)/im.height),w=im.width*sc,h=im.height*sc;
+      x.save();x.beginPath();x.rect(0,0,W,H-bar);x.clip();x.drawImage(im,(W-w)/2,(H-bar-h)/2,w,h);x.restore();
+    }
+    var ff='Inter, "Helvetica Neue", Arial, sans-serif';
+    x.fillStyle='#fff';x.font='700 44px '+ff;x.textBaseline='alphabetic';
+    var t=l.title,maxw=W-48-150-48-30;while(x.measureText(t).width>maxw&&t.length>4)t=t.slice(0,-2);if(t!==l.title)t=t.trim()+'…';
+    x.fillText(t,48,H-bar+62);
+    x.fillStyle='#C5D0E0';x.font='500 28px '+ff;x.fillText((l.status?l.status+'  ·  ':'')+'friström.se',48,H-bar+101);
+    try{var lg=await loadImg(OG_LOGO);var lw=150,lh=lg.height*lw/lg.width;x.drawImage(lg,W-lw-48,H-bar+(bar-lh)/2,lw,lh);}catch(e){}
+    return c.toDataURL('image/jpeg',0.88).split(',')[1];
+  }
+  var OG_LOGO=LOGO_LIGHT;
+  function pageHtml(base,l,sig){
+    var m=pageMeta(l),key=pageKeyOf(l),url=SITE+'/'+key,img=SITE+'/og-'+key+'.jpg',h=base,e=X;
+    function sub(re,rep){h=h.replace(re,function(){return rep;});}
+    sub(/<title>[^<]*<\/title>/,'<title>'+e(m.title)+'</title>');
+    sub(/<meta name="description" content="[^"]*">/,'<meta name="description" content="'+e(m.desc)+'">');
+    sub(/<meta property="og:title" content="[^"]*">/,'<meta property="og:title" content="'+e(l.title.toUpperCase())+'">');
+    sub(/<meta property="og:description" content="[^"]*">/,'<meta property="og:description" content="'+e(m.desc)+'">');
+    sub(/<meta property="og:url" content="[^"]*">/,'<meta property="og:url" content="'+url+'">\n<link rel="canonical" href="'+url+'">');
+    h=h.split(SITE+'/og-image.jpg').join(img);
+    sub(/<meta property="og:image:alt" content="[^"]*">/,'<meta property="og:image:alt" content="'+e(l.title)+'">');
+    sub(/<meta name="twitter:title" content="[^"]*">/,'<meta name="twitter:title" content="'+e(l.title.toUpperCase())+'">');
+    sub(/<meta name="twitter:description" content="[^"]*">/,'<meta name="twitter:description" content="'+e(m.desc)+'">');
+    h=h.replace('</head>',function(){return "<script>if(!location.hash)location.hash='objekt-"+key+"';<\/script>\n<!--fr:"+sig+"-->\n</head>";});
+    return h;
+  }
+  async function ghPut(path,b64,msg,hd){
+    var url='https://api.github.com/repos/'+GH.repo+'/contents/'+path,sha;
+    var g=await fetch(url+'?ref='+GH.branch+'&t='+Date.now(),{headers:hd,cache:'no-store'});
+    if(g.ok){sha=(await g.json()).sha;}
+    var body={message:msg,content:b64,branch:GH.branch};if(sha)body.sha=sha;
+    var p=await fetch(url,{method:'PUT',headers:Object.assign({'Content-Type':'application/json'},hd),body:JSON.stringify(body)});
+    if(!p.ok)throw new Error('put '+path+' '+p.status);
+  }
+  async function ghPages(hd,list){
+    var pub=list.filter(function(l){return l.state!=='draft'&&!l.example;}),made=0,base=null;
+    for(var i=0;i<pub.length;i++){
+      var l=pub[i],key=pageKeyOf(l),sig=pageSig(l),cur=null;
+      try{var r=await fetch(key+'.html?t='+Date.now(),{cache:'no-store'});if(r.ok){var tx=await r.text();if(/<title>/.test(tx)&&/rel="canonical"/.test(tx))cur=tx;}}catch(e){}
+      if(cur){var mk=cur.match(/<!--fr:([a-z0-9]+)-->/);if(!mk||mk[1]===sig)continue;}
+      if(base==null){var br=await fetch('index.html?t='+Date.now(),{cache:'no-store'});if(!br.ok)throw new Error('index');base=await br.text();}
+      var og=await ogJpegB64(l);
+      await ghPut('og-'+key+'.jpg',og,'Delningsbild för '+l.title,hd);
+      await ghPut(key+'.html',b64u(pageHtml(base,l,sig)),'Delningssida för '+l.title,hd);
+      made++;
+    }
+    var urls=[SITE+'/'].concat(pub.map(function(l){return SITE+'/'+pageKeyOf(l);}));
+    var sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(function(u){return '  <url><loc>'+u+'</loc></url>\n';}).join('')+'</urlset>\n';
+    try{var cs=await fetch('sitemap.xml?t='+Date.now(),{cache:'no-store'});if(!cs.ok||(await cs.text())!==sm)await ghPut('sitemap.xml',b64u(sm),'Uppdaterade sitemap',hd);}catch(e){}
+    return made;
+  }
+  window.__frPages={pageMeta:pageMeta,ogJpegB64:ogJpegB64,pageHtml:pageHtml,pageSig:pageSig,mkSlug:mkSlug,ghPages:ghPages};
   async function ghPublish(){
     var tok=ghTok();var inp=$('gh-token').value.trim();
     if(!tok&&inp){tok=inp;}
@@ -1951,7 +2030,9 @@ var LOGO_DARK='img-e4b5486d36.png',LOGO_LIGHT='img-f912b2d308.png';
       if(!p.ok){say('gh-msg','Det gick inte att publicera (felkod '+p.status+'). Försök igen om en stund.');return;}
       if(!ghTok()&&inp){ghSet(inp,$('gh-rem').checked);$('gh-token').value='';}
       DATA_UPDATED=upd;store.set(STORE_KEY,{updated:upd,listings:data.listings});
-      ghUi();say('gh-msg','Publicerat. Ändringen syns för besökare om ungefär en minut.');
+      ghUi();say('gh-msg','Publicerat. Skapar delningslänkar …');
+      try{var nm=await ghPages(hd,LISTINGS);say('gh-msg','Publicerat. Ändringen syns för besökare om ungefär en minut.'+(nm?' Delningslänk och förhandsbild skapades för '+nm+' annons'+(nm>1?'er':'')+'.':''));}
+      catch(e2){say('gh-msg','Annonserna är publicerade. Delningslänken och förhandsbilden kunde inte skapas just nu, publicera igen om en stund.');}
     }catch(e){say('gh-msg','Det gick inte att nå GitHub. Kontrollera uppkopplingen och försök igen.');}
     finally{btn.disabled=false;}
   }
