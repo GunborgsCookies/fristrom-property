@@ -669,6 +669,37 @@ header.top nav a+a{border-left:1px solid rgba(255,255,255,.22)}
 @media (min-width:761px){header.top nav a+a{padding-left:22px;margin-left:0}header.top nav{gap:22px}}
 @media (max-width:760px){header.top nav a{flex:1 1 auto;padding-inline:10px;letter-spacing:.04em;font-size:12.5px}}
 @media (max-width:760px){header.top nav a,header.top nav a+a{padding:2px 7px;letter-spacing:.02em;font-size:12px}header.top nav a:first-child{padding-left:0}header.top nav a:last-child{padding-right:0}}
+/* blått även i innehållet: rubriker, etiketter, länkar */
+h1,h2,h3,.card h3,.detail h1,.detail h2{color:var(--navy)}
+.panel h2,.panel h3,footer h3,footer h2{color:#fff}
+.tag.rent,.tag.st,.pill.st{background:var(--navy);color:#fff}
+.tag.soon{background:var(--accent);color:#fff}
+.card a.more,.link,.card .go{color:var(--navy)}
+.eyebrow{color:var(--accent)}
+/* menyavdelare: korta, centrerade mot texten */
+header.top nav a+a{border-left:0;position:relative}
+header.top nav a+a::before{content:"";position:absolute;left:0;top:50%;height:14px;margin-top:-7px;border-left:1px solid rgba(255,255,255,.28)}
+@media (min-width:761px){header.top nav{align-items:center}header.top nav a+a{padding-left:22px}}
+@media (max-width:760px){header.top nav a+a{border-left:0}header.top .wrap{padding-block-start:46px}.smoke i{animation-name:puffm2}}
+@keyframes puffm2{
+0%{opacity:0;transform:translate(0,0) scale(.3)}
+8%{opacity:.75;transform:translate(10%,-15%) scale(.5)}
+25%{opacity:.7;transform:translate(-5%,-35%) scale(.8)}
+45%{opacity:.55;transform:translate(35%,-55%) scale(1.2)}
+65%{opacity:.35;transform:translate(80%,-70%) scale(1.6)}
+85%{opacity:.14;transform:translate(140%,-80%) scale(2.1)}
+100%{opacity:0;transform:translate(200%,-88%) scale(2.5)}}
+.hero h1,.hero .h1,.hero h1 *{color:var(--navy)}
+/* tydlig knapp + hela kortet klickbart */
+.card{position:relative;transition:box-shadow .2s,transform .2s}
+.card:has(.cardgo):hover{box-shadow:0 10px 28px rgba(11,34,64,.14);transform:translateY(-2px)}
+.card .body{flex:1;display:flex;flex-direction:column}
+.cardgo{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:auto;width:100%;box-sizing:border-box;background:var(--accent);color:#fff;border:0;padding:13px 16px;font-weight:600;text-decoration:none}
+.card .price+.cardgo{margin-top:16px}
+.cardgo::after{content:"";position:absolute;inset:0}
+.cardgo:hover{background:#A47630}
+.cardgo:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.card{transition:none}.card:has(.cardgo):hover{transform:none}}
 </style>
 
 <header class="top">
@@ -1202,7 +1233,7 @@ function card(l){
     '<div class="body"><div class="status">'+esc(l.status)+'</div><h3>'+title+'</h3>'+
     '<div class="where">'+esc(l.where)+'</div>'+
     '<div class="facts">'+facts.map(function(f){return '<span>'+esc(f)+'</span>';}).join('')+'</div>'+
-    '<div class="price">'+priceText(l,false)+'</div></div></article>';
+    '<div class="price">'+priceText(l,false)+'</div>'+(key?'<a class="btn cardgo" href="#objekt-'+esc(key)+'">Visa bostad <span aria-hidden="true">→</span></a>':'')+'</div></article>';
 }
 var current='all',city=null;
 /* Orter: [longitud, latitud]. Lägg till en rad för varje ny ort. */
@@ -1940,4 +1971,5 @@ route();
   var im=document.querySelector('header.top .brand img');if(im)im.addEventListener('load',hoff);
   hoff();
 })();
-</script></body></html>
+</script>
+<script>document.addEventListener("click",function(e){var c=e.target.closest&&e.target.closest(".card");if(!c||e.target.closest("a,button"))return;var g=c.querySelector(".cardgo");if(g)location.hash=g.getAttribute("href").slice(1);});</script></body></html>
