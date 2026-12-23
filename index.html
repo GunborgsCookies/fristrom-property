@@ -673,7 +673,7 @@ header.top nav a+a{border-left:1px solid rgba(255,255,255,.22)}
 h1,h2,h3,.card h3,.detail h1,.detail h2{color:var(--navy)}
 .panel h2,.panel h3,footer h3,footer h2{color:#fff}
 .tag.rent,.tag.st,.pill.st{background:var(--navy);color:#fff}
-.tag.soon{background:var(--accent);color:#fff}
+.tag.soon{background:var(--accent);color:#fff}.tag.renov{background:var(--navy);color:#fff}.dcard .dstate.renov{background:var(--navy);color:#fff}.detail .eyebrow.renov{color:var(--navy)}
 .card a.more,.link,.card .go{color:var(--navy)}
 .eyebrow{color:var(--accent)}
 /* menyavdelare: korta, centrerade mot texten */
@@ -1257,7 +1257,7 @@ function card(l){
   var title=key?'<a href="#objekt-'+esc(key)+'" style="text-decoration:none">'+esc(l.title)+'</a>':esc(l.title);
   if(key)photo='<a href="#objekt-'+esc(key)+'" aria-label="Visa '+esc(l.title)+'" style="display:block;width:100%;height:100%">'+photo+'</a>';
   var tagTxt=stateLabel(l);
-  var tagCls='tag'+(st==='active'?(rent?' rent':''):((st==='soon'||st==='renov')?' soon':' st'));
+  var tagCls='tag'+(st==='active'?(rent?' rent':''):(st==='renov'?' renov':(st==='soon'?' soon':' st')));
   var facts=[];if(l.size!=null)facts.push(l.size+' m²');if(l.rooms!=null)facts.push(l.rooms+' rum');if(l.plot)facts.push(l.plot);
   return '<article class="card'+(st==='done'?' done':'')+'"><div class="photo">'+photo+
     '<span class="'+tagCls+'">'+tagTxt+'</span>'+
@@ -1487,13 +1487,13 @@ function showDetail(l){
   var lab=stateLabel(l);
   var el=document.getElementById('detalj');
   el.innerHTML='<div class="wrap"><div class="backrow"><a class="back" href="#objekt">← Alla bostäder</a>'+(l.state!=='draft'&&!l.example?'<button type="button" class="cplink" data-slug="'+esc(l.slug||l.id)+'"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><span>Kopiera länk</span></button>':'')+'</div>'+
-    '<div class="eyebrow" style="margin-top:22px">'+lab+(st==='draft'?' · utkast':'')+'</div>'+
+    '<div class="eyebrow'+(st==='renov'?' renov':'')+'" style="margin-top:22px">'+lab+(st==='draft'?' · utkast':'')+'</div>'+
     '<h1>'+esc(l.title)+'</h1><p class="addr">'+esc(l.address&&l.title.indexOf(l.address)<0?l.address+', ':'')+esc(l.where)+'</p>'+
     pic+keyHtml(l)+
     '<div class="dcols"><div class="dmain">'+
     (l.desc?'<h3 class="dh">Om bostaden</h3><p class="ddesc">'+esc(l.desc)+'</p>':'')+
     amenHtml(l)+'<h3 class="dh">Uthyrningsdetaljer</h3><div class="dpanel"><dl class="dfacts">'+rows+'</dl></div>'+locHtml(l)+ba+'</div>'+
-    '<aside class="dside"><div class="dcard"><div class="dstate">'+lab+'</div>'+
+    '<aside class="dside"><div class="dcard"><div class="dstate'+(st==='renov'?' renov':'')+'">'+lab+'</div>'+
     '<div class="dprice">'+esc(price)+(l.price==null?'<small>Kontakta oss för mer information</small>':'')+'</div>'+
     interestHtml(l)+'</div></aside></div></div>';
   document.getElementById('admin').hidden=true;
