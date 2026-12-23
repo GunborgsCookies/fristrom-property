@@ -341,7 +341,7 @@ footer .adm:hover{opacity:1;text-decoration:underline}
 .interest label{display:grid;gap:5px;font-size:13px;font-weight:600;color:var(--muted);margin-top:12px}
 .interest input,.interest textarea{font:400 16px var(--font-body);color:var(--fg);background:var(--bg);border:1px solid var(--line);padding:10px 11px;width:100%;min-height:44px;border-radius:0}
 .interest textarea{min-height:84px;resize:vertical}
-.interest .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.interest .two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
 @media (max-width:520px){.interest .two{grid-template-columns:1fr}}
 .interest .btn{margin-top:16px;font-size:15px}
 .interest .fmsg{margin-top:12px;font-weight:600;color:var(--accent);min-height:22px}
@@ -983,9 +983,9 @@ footer .soc .socic{margin-left:-6px}
       <p>När du anmäler intresse för en bostad på webbplatsen behandlar vi ditt namn, din e-postadress och/eller ditt telefonnummer, ditt meddelande och vilket objekt du gäller. Vi använder uppgifterna för att svara dig och kontakta dig om uthyrning eller köp.</p>
       <p><b>Rättslig grund:</b> åtgärder på din begäran innan ett avtal ingås (artikel 6.1 b i dataskyddsförordningen).<br><b>Lagringstid:</b> tills ärendet är avslutat, dock längst 12 månader efter ditt senaste meddelande till oss.</p>
       <h3>Ändrade kontaktuppgifter</h3>
-      <p>När du som hyresgäst skickar in nya kontaktuppgifter behandlar vi ditt namn, din adress och lägenhet samt ditt nya telefonnummer eller din nya e-postadress. Vi använder uppgifterna för att kunna kontakta dig som hyresgäst.</p>
+      <p>När du som hyresgäst skickar in nya kontaktuppgifter behandlar vi ditt namn, din adress samt ditt nya telefonnummer eller din nya e-postadress. Vi använder uppgifterna för att kunna kontakta dig som hyresgäst.</p>
       <h3>Felanmälan</h3>
-      <p>När du som hyresgäst gör en felanmälan behandlar vi ditt namn, dina kontaktuppgifter, din adress och lägenhet, felbeskrivningen och om vi får komma in när du inte är hemma. Vi använder uppgifterna för att åtgärda felet och förvalta fastigheten.</p>
+      <p>När du som hyresgäst gör en felanmälan behandlar vi ditt namn, dina kontaktuppgifter, din adress, felbeskrivningen och om vi får komma in när du inte är hemma. Vi använder uppgifterna för att åtgärda felet och förvalta fastigheten.</p>
       <p><b>Rättslig grund:</b> fullgörande av hyresavtalet och vårt berättigade intresse av att underhålla fastigheten (artikel 6.1 b och f).<br><b>Lagringstid:</b> tills felet är åtgärdat, dock längst 12 månader efter att ärendet avslutats.</p>
       <h3>Fakturor och kunduppgifter</h3>
       <p>Till dig som är kund eller hyresgäst behandlar vi namn, adress, organisations- eller personnummer och fakturauppgifter. Vi använder dem för fakturering och bokföring.</p>
@@ -1021,7 +1021,7 @@ footer .soc .socic{margin-left:-6px}
         <p class="i">Beskriv felet så tydligt du kan, så kan vi åtgärda det snabbare.</p>
         <label>Namn<input name="namn" autocomplete="name"></label>
         <div class="two"><label>Telefon<input name="telefon" type="tel" autocomplete="tel"></label><label>E-post<input name="epost" type="email" autocomplete="email"></label></div>
-        <label>Adress och lägenhet<input name="adress" autocomplete="street-address" placeholder="T.ex. Jan Hans väg 14"></label>
+        <label>Adress<input name="adress" autocomplete="street-address" placeholder="T.ex. Jan Hans väg 14"></label>
         <label>Vad gäller felet?
           <select name="typ"><option>Vatten och avlopp</option><option>El</option><option>Värme</option><option>Dörr, lås eller fönster</option><option>Vitvaror</option><option>Fukt eller mögel</option><option>Annat</option></select>
         </label>
@@ -1058,7 +1058,7 @@ footer .soc .socic{margin-left:-6px}
         <h3>Ändra dina kontaktuppgifter</h3>
         <p class="i">Har du fått ett nytt telefonnummer eller en ny e-postadress? Fyll i dina nya uppgifter, så uppdaterar vi dem.</p>
         <label>Namn<input name="namn" autocomplete="name"></label>
-        <label>Adress och lägenhet<input name="adress" autocomplete="street-address"></label>
+        <label>Adress<input name="adress" autocomplete="street-address"></label>
         <div class="two"><label>Nytt telefonnummer<input name="telefon" type="tel" autocomplete="tel"></label><label>Ny e-post<input name="epost" type="email" autocomplete="email"></label></div>
         <p class="hp" aria-hidden="true"><label>Lämna tomt<input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
         <label class="ck consentck"><input type="checkbox" name="samtycke" value="ja" required> Jag godkänner att Friström använder mina uppgifter.</label><details class="cinfo"><summary>Läs mer</summary><p>Friström Development AB använder dina uppgifter för att kunna kontakta dig som hyresgäst. Vi lämnar inte ut dem för marknadsföring. Du kan när som helst be oss rätta eller ta bort dem. <a href="#integritet" target="_blank" rel="noopener">Läs hela integritetspolicyn</a></p></details>
