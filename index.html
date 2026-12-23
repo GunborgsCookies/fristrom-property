@@ -2114,4 +2114,15 @@ route();
   hoff();
 })();
 </script>
-<script>document.addEventListener("click",function(e){var c=e.target.closest&&e.target.closest(".card");if(!c||e.target.closest("a,button"))return;var g=c.querySelector(".cardgo");if(g)location.hash=g.getAttribute("href").slice(1);});</script></body></html>
+<script>document.addEventListener("click",function(e){var c=e.target.closest&&e.target.closest(".card");if(!c||e.target.closest("a,button"))return;var g=c.querySelector(".cardgo");if(g)location.hash=g.getAttribute("href").slice(1);});</script><script>(function(){try{if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;var h=document.querySelector('.hero');if(!h)return;var c=document.createElement('canvas');c.id='snow';c.setAttribute('aria-hidden','true');c.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2';h.appendChild(c);var x=c.getContext('2d'),W,H,D=Math.min(window.devicePixelRatio||1,2),F=[],N,vis=true;
+function size(){W=h.clientWidth;H=h.clientHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0);N=Math.round(Math.min(55,Math.max(22,W/24)))}
+function mk(top){return{x:Math.random()*W,y:top?-8:Math.random()*H,r:Math.random()*1.5+.8,v:Math.random()*.4+.22,p:Math.random()*6.28,s:Math.random()*.012+.004,a:Math.random()*.3+.45}}
+size();for(var i=0;i<N;i++)F.push(mk(false));
+function rs(){size();while(F.length<N)F.push(mk(false));F.length=N}
+if(window.ResizeObserver)new ResizeObserver(rs).observe(h);else addEventListener('resize',rs);
+if(window.IntersectionObserver)new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis)requestAnimationFrame(t)}).observe(h);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)requestAnimationFrame(t)});
+function t(){if(!vis||document.hidden)return;x.clearRect(0,0,W,H);for(var i=0;i<F.length;i++){var f=F[i];f.y+=f.v*(1+f.r*.18);f.p+=f.s;f.x+=Math.sin(f.p)*.35+.12;if(f.y>H+8||f.x>W+8){F[i]=mk(true);continue}
+x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fillStyle='rgba(255,255,255,'+f.a+')';x.shadowColor='rgba(11,34,64,.3)';x.shadowBlur=3;x.fill()}
+requestAnimationFrame(t)}
+requestAnimationFrame(t)}catch(e){}})();</script></body></html>
