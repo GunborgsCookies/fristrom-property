@@ -718,6 +718,8 @@ footer .fcols{grid-template-columns:1.4fr 1fr 1fr 1fr}
 footer .soc .socic{width:auto;height:auto;border:0;border-radius:0;background:none}
 footer .soc:hover .socic,footer .soc:focus-visible .socic{background:none;border-color:transparent;color:var(--accent)}
 footer .fc a.soc{gap:8px}
+@media (max-width:760px){footer .fcols{grid-template-columns:1fr;gap:28px}}
+footer .soc .socic{margin-left:-6px}
 </style>
 
 <header class="top">
@@ -1478,7 +1480,7 @@ function showDetail(l){
   var el=document.getElementById('detalj');
   el.innerHTML='<div class="wrap"><a class="back" href="#objekt">← Alla bostäder</a>'+
     '<div class="eyebrow" style="margin-top:22px">'+lab+(st==='draft'?' · utkast':'')+'</div>'+
-    '<h1>'+esc(l.title)+'</h1><p class="addr">'+esc(l.address?l.address+', ':'')+esc(l.where)+'</p>'+
+    '<h1>'+esc(l.title)+'</h1><p class="addr">'+esc(l.address&&l.title.indexOf(l.address)<0?l.address+', ':'')+esc(l.where)+'</p>'+
     pic+keyHtml(l)+
     '<div class="dcols"><div class="dmain">'+
     (l.desc?'<h3 class="dh">Om bostaden</h3><p class="ddesc">'+esc(l.desc)+'</p>':'')+
