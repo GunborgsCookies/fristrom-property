@@ -825,7 +825,14 @@ header.top nav a+a::before{left:-22px}
         <div class="a-bar">
           <button type="submit" class="solid">Spara annons</button>
           <button type="button" id="o-prev">Förhandsgranska</button>
+          <button type="button" id="o-fb">Skapa Facebook-text</button>
           <button type="button" id="o-del" class="danger" style="margin-left:auto">Ta bort annons</button>
+        </div>
+        <div id="fb-box" hidden style="margin-top:14px">
+          <label for="fb-text" style="display:block;font-weight:600;margin-bottom:6px">Text till Facebook</label>
+          <textarea id="fb-text" rows="9" style="width:100%;box-sizing:border-box"></textarea>
+          <div style="display:flex;gap:12px;align-items:center;margin-top:8px"><button type="button" id="fb-copy">Kopiera texten</button><span id="fb-msg" role="status"></span></div>
+          <p class="a-msg" style="margin-top:8px">Lägg själv upp 3–5 egna bilder i inlägget, med bästa bilden först. Du kan ändra texten ovan innan du kopierar.</p>
         </div>
         <p class="a-msg" id="o-msg" role="status"></p>
       </form>
@@ -1679,6 +1686,32 @@ var LOGO_DARK='img-e4b5486d36.png',LOGO_LIGHT='img-f912b2d308.png';
     }).catch(function(){say('o-lmsg','Annonsen "'+o.title+'" är sparad, men kartan kunde inte kontaktas just nu. Spara annonsen igen senare så försöker vi på nytt.');});
   }
   $('o-form').addEventListener('submit',function(e){e.preventDefault();var o=saveForm();if(o&&lastOk){closeForm();say('o-lmsg','Annonsen "'+o.title+'" är sparad.');if(o.address&&typeof o.lat!=='number')geocode(o);}});
+  var FB_PAGES={saxdalen:1,malmslagarvagen:1};
+  function fbText(){
+    var title=$('o_title').value.trim(),where=$('o_where').value.trim()||$('o_city').value,
+      size=numOrNull($('o_size').value),rooms=numOrNull($('o_rooms').value,true),plot=$('o_plot').value.trim(),
+      price=numOrNull($('o_price').value),status=$('o_status').value.trim(),desc=$('o_desc').value.trim(),
+      old=null;LISTINGS.forEach(function(x){if(x.id===oEditing)old=x;});
+    var facts=[];if(size!=null)facts.push(size+' m²');if(rooms!=null)facts.push(rooms+' rum');if(plot)facts.push(plot);
+    var first=(desc.match(/^[^.!?]*[.!?]/)||[desc])[0].trim();
+    var slug=old&&old.slug&&FB_PAGES[old.slug]?old.slug:'';
+    var rent=oType==='rent';
+    var rows=['Nu kan vi visa: '+(title||'ny bostad')+(where?', '+where:'')+'.',''];
+    if(facts.length)rows.push(facts.join(' · '));
+    if(rent)rows.push(price!=null?'Hyra: '+String(price).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' kr/mån':'Hyra meddelas senare');
+    else if(price!=null)rows.push('Pris: '+String(price).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' kr');
+    if(status)rows.push(status);
+    if(first){rows.push('');rows.push(first);}
+    rows.push('');rows.push('Intresseanmälan och fler bilder: friström.se'+(slug?'/'+slug:''));
+    return rows.join('\n');
+  }
+  $('o-fb').addEventListener('click',function(){$('fb-text').value=fbText();$('fb-box').hidden=false;$('fb-msg').textContent='';$('fb-text').focus();});
+  $('fb-copy').addEventListener('click',function(){
+    var t=$('fb-text'),ok=function(){$('fb-msg').textContent='Kopierad. Klistra in i Facebook-inlägget.';};
+    t.select();
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value).then(ok,function(){try{document.execCommand('copy')&&ok();}catch(e){$('fb-msg').textContent='Markera texten och kopiera själv.';}});}
+    else{try{document.execCommand('copy')&&ok();}catch(e){$('fb-msg').textContent='Markera texten och kopiera själv.';}}
+  });
   $('o-prev').addEventListener('click',function(){var o=saveForm();if(o){location.hash='objekt-'+o.slug;}});
   $('o-del').addEventListener('click',function(){
     arm($('o-del'),'Tryck igen för att ta bort',function(){
