@@ -700,6 +700,12 @@ header.top nav a+a::before{content:"";position:absolute;left:0;top:50%;height:14
 .cardgo:hover{background:#A47630}
 .cardgo:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.card{transition:none}.card:has(.cardgo):hover{transform:none}}
+/* desktop: understrykning exakt under texten, streck i mellanrummet */
+@media (min-width:761px){
+header.top nav{gap:44px}
+header.top nav a,header.top nav a+a{padding-left:0;padding-right:0}
+header.top nav a+a::before{left:-22px}
+}
 </style>
 
 <header class="top">
