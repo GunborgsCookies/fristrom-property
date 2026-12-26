@@ -61,7 +61,7 @@
 #hyresgast .addr,#hyresgast .tillval>p.i,#hyresgast .twocol p.i,.tvf>p.i,.tvnote,#hyresgast .twocol .flytt>p:last-child{max-width:62ch}
 .tvf .tvform{max-width:none}
 @media(max-width:860px){#hyresgast .twocol{grid-template-columns:1fr;gap:56px;margin-top:72px}#hyresgast .tillval{margin-top:64px}}
-</style><meta name="robots" content="noindex,nofollow,noarchive"><style>#hyresgast .two{grid-template-columns:repeat(2,minmax(0,1fr))}#hyresgast .two input,#hyresgast .two label{min-width:0;width:100%}@media(max-width:560px){#hyresgast .two{grid-template-columns:1fr}}</style><style>.tvf .tvpick{position:relative}.tvf .tvpick input{width:1px!important;height:1px!important;left:0;top:0}</style></head><body>
+</style><meta name="robots" content="noindex,nofollow,noarchive"><style>#hyresgast .two{grid-template-columns:repeat(2,minmax(0,1fr))}#hyresgast .two input,#hyresgast .two label{min-width:0;width:100%}@media(max-width:560px){#hyresgast .two{grid-template-columns:1fr}}</style><style>.tvf .tvpick{position:relative}.tvf .tvpick input{width:1px!important;height:1px!important;left:0;top:0}</style><style>.tvf .tvrow{grid-template-columns:minmax(0,1fr) 200px 120px}.tvpris b{font-size:14px;font-weight:600;color:var(--muted)}.tvnote{margin:4px 0 32px}@media(max-width:760px){.tvf .tvrow{grid-template-columns:1fr}}</style><style>.tvmore{animation:tvin .25s ease}@keyframes tvin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}.tvmore .tvnote{margin-top:4px}.tvhint{color:var(--muted);font-size:14px;margin:4px 0 0}@media(prefers-reduced-motion:reduce){.tvmore{animation:none}}</style><style>.tvsum{display:flex;justify-content:space-between;align-items:baseline;background:var(--navy);color:#fff;padding:16px 20px;margin:12px 0 0}.tvsum b{font-size:26px}.tvpris small{display:block;color:var(--muted);font-size:12px;font-weight:400}.tvpris b{font-size:14px}</style></head><body>
 <title>Friström Fastigheter</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1109,40 +1109,43 @@ footer .soc .socic{margin-left:-6px}
       </form></div>
       <div class="tillval tvf" id="tillval">
         <h2>Tillval</h2>
-        <p class="i">Du sköter tomt och trädgård själv enligt hyresavtalet. Vill du slippa det kan vi ta hand om det åt dig mot en extra kostnad. Välj det du vill ha så får du en summa direkt.</p>
+        <p class="i">Du sköter tomt och trädgård själv enligt hyresavtalet. Vill du slippa det kan vi ta hand om det åt dig mot en extra kostnad. Välj det du är intresserad av så återkommer vi med pris.</p>
         <form class="interest tvform" name="tillval" data-ok="Tack, vi har tagit emot din förfrågan. Vi hör av oss och bekräftar pris och upplägg." novalidate>
           <div class="tvrows">
-            <div class="tvrow" data-p="250" data-u="per gång">
+            <div class="tvrow">
               <label class="tvpick"><input type="checkbox" name="tillval_snoskottning" value="ja"><span class="tvbox"></span>
                 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M4.5 7.5l15 9M19.5 7.5l-15 9M9.5 4.5L12 7l2.5-2.5M9.5 19.5L12 17l2.5 2.5"/></svg>
                 <span class="tvt"><b>Snöskottning</b><em>Uppfart, gångar och entré hålls fria november–mars.</em></span></label>
-              <select name="snoskottning_upplagg" aria-label="Upplägg snöskottning"><option data-p="250" data-u="per gång">Per gång, vid snöfall</option><option data-p="2400" data-u="per säsong">Hela säsongen</option></select>
-              <div class="tvpris"><b>250 kr</b><small>per gång</small></div>
+              <select name="snoskottning_upplagg" aria-label="Upplägg snöskottning"><option data-p="" data-u="per gång">Per gång, vid snöfall</option><option data-p="" data-u="per säsong">Hela säsongen</option></select>
+              <div class="tvpris"><b>Pris på förfrågan</b></div>
             </div>
-            <div class="tvrow" data-p="300" data-u="per gång">
+            <div class="tvrow">
               <label class="tvpick"><input type="checkbox" name="tillval_grasklippning" value="ja"><span class="tvbox"></span>
                 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M6 20c0-5 1-9 3-12M12 20c0-6 0-10 1-14M18 20c0-4-1-7-3-10"/></svg>
                 <span class="tvt"><b>Gräsklippning</b><em>Gräsmattan klipps maj–september så att tomten ser vårdad ut.</em></span></label>
-              <select name="grasklippning_upplagg" aria-label="Upplägg gräsklippning"><option data-p="300" data-u="per gång">Varannan vecka</option><option data-p="350" data-u="per gång">Varje vecka</option></select>
-              <div class="tvpris"><b>300 kr</b><small>per gång</small></div>
+              <select name="grasklippning_upplagg" aria-label="Upplägg gräsklippning"><option data-p="" data-u="per gång">Varannan vecka</option><option data-p="" data-u="per gång">Varje vecka</option></select>
+              <div class="tvpris"><b>Pris på förfrågan</b></div>
             </div>
-            <div class="tvrow" data-p="1200" data-u="per tillfälle">
+            <div class="tvrow">
               <label class="tvpick"><input type="checkbox" name="tillval_fonsterputs" value="ja"><span class="tvbox"></span>
                 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M12 3v18M4 12h16"/></svg>
                 <span class="tvt"><b>Fönsterputs</b><em>Fönstren putsas ut- och invändigt, vår och höst.</em></span></label>
-              <select name="fonsterputs_upplagg" aria-label="Upplägg fönsterputs"><option data-p="1200" data-u="per tillfälle">En gång per år</option><option data-p="2200" data-u="per år">Två gånger per år</option></select>
-              <div class="tvpris"><b>1 200 kr</b><small>per tillfälle</small></div>
+              <select name="fonsterputs_upplagg" aria-label="Upplägg fönsterputs"><option data-p="" data-u="per tillfälle">En gång per år</option><option data-p="" data-u="per år">Två gånger per år</option></select>
+              <div class="tvpris"><b>Pris på förfrågan</b></div>
             </div>
           </div>
-          <div class="tvsum"><span>Din uppskattade kostnad</span><b id="tvsum">0 kr</b></div>
-          <p class="tvnote">Priserna är ungefärliga och inkluderar moms. Vi bekräftar pris och upplägg innan något beställs.</p>
-          <input type="hidden" name="uppskattad_summa" value="0">
+          <div class="tvsum" id="tvsumbar" hidden><span>Din uppskattade kostnad</span><b id="tvsum">0 kr</b></div>
+          <input type="hidden" name="uppskattad_summa" value="" disabled>
+          <p class="tvhint" id="tvhint">Kryssa i det du vill ha så dyker resten av formuläret upp.</p>
+          <div class="tvmore" hidden><p class="tvnote">Du binder dig inte till något. Vi återkommer med pris och upplägg innan något beställs.</p>
+          
           <div class="two"><label>Namn<input name="namn" autocomplete="name"></label><label>Adress<input name="adress" autocomplete="street-address" placeholder="T.ex. Jan Hans väg 14"></label></div>
           <div class="two"><label>Telefon<input name="telefon" type="tel" autocomplete="tel"></label><label>E-post<input name="epost" type="email" autocomplete="email"></label></div>
           <label>Något vi bör veta? <span class="tvopt">(valfritt)</span><textarea name="meddelande" placeholder="T.ex. önskad start eller var grinden finns"></textarea></label>
           <p class="hp" aria-hidden="true"><label>Lämna tomt<input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
           <label class="ck consentck"><input type="checkbox" name="samtycke" value="ja" required> Jag godkänner att Friström använder mina uppgifter.</label>
           <button class="btn" type="submit">Skicka förfrågan</button><div class="fmsg" role="status"></div>
+        </div>
         </form>
       </div>
 
@@ -2232,7 +2235,11 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden)requ
 function t(){if(document.hidden)return;x.clearRect(0,0,W,H);for(var i=0;i<F.length;i++){var f=F[i];f.y+=f.v;f.p+=f.s;f.x+=Math.sin(f.p)*.3+.08;if(f.y>H+4||f.x>W+4){F[i]=mk(true);continue}
 x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fillStyle='rgba(255,255,255,'+f.a+')';x.fill()}
 requestAnimationFrame(t)}
-requestAnimationFrame(t)}catch(e){}})();</script><script>try{document.getElementById("cyear").textContent=new Date().getFullYear()}catch(e){}</script><script>setInterval(function(){var g=document.querySelector('.gmain'),m=g&&g.querySelector('img'),t=document.querySelectorAll('.gthumbs img');if(!m||t.length<4)return;var ok=/objekt-saxdalen/.test(location.hash);var hit=false;for(var i=0;i<t.length-2;i++)if(t[i].src===m.src)hit=true;g.classList.toggle('vis',ok&&hit);},150);</script><script>(function(){var rows=[].slice.call(document.querySelectorAll('.tvrow'));var out=document.getElementById('tvsum');var hid=document.querySelector('input[name=uppskattad_summa]');
+requestAnimationFrame(t)}catch(e){}})();</script><script>try{document.getElementById("cyear").textContent=new Date().getFullYear()}catch(e){}</script><script>setInterval(function(){var g=document.querySelector('.gmain'),m=g&&g.querySelector('img'),t=document.querySelectorAll('.gthumbs img');if(!m||t.length<4)return;var ok=/objekt-saxdalen/.test(location.hash);var hit=false;for(var i=0;i<t.length-2;i++)if(t[i].src===m.src)hit=true;g.classList.toggle('vis',ok&&hit);},150);</script><script>(function(){var bs=[].slice.call(document.querySelectorAll('[data-panel]'));bs.forEach(function(b){b.addEventListener('click',function(){var id=b.dataset.panel,p=document.getElementById(id),open=p.hidden;bs.forEach(function(x){x.setAttribute('aria-expanded','false');document.getElementById(x.dataset.panel).hidden=true});if(open){p.hidden=false;b.setAttribute('aria-expanded','true');p.scrollIntoView({behavior:'smooth',block:'nearest'})}})})})();</script><script>(function(){var m=document.querySelector(".tvmore");if(!m)return;var cs=[].slice.call(document.querySelectorAll(".tvrow input[type=checkbox]"));function u(){var on=cs.some(function(c){return c.checked});m.hidden=!on;var h=document.getElementById("tvhint");if(h)h.hidden=on}cs.forEach(function(c){c.addEventListener("change",u)});u()})();</script><script>(function(){
+/* PRISER: fyll i data-p="250" på varje <option> i Tillval (kronor, heltal). Tomt = "Pris på förfrågan". */
+var rows=[].slice.call(document.querySelectorAll('.tvrow')),bar=document.getElementById('tvsumbar'),out=document.getElementById('tvsum'),hid=document.querySelector('input[name=uppskattad_summa]');
 function fmt(n){return n.toLocaleString('sv-SE').replace(/\u00a0/g,' ')+' kr'}
-function upd(){var t=0;rows.forEach(function(r){var sel=r.querySelector('select'),o=sel.options[sel.selectedIndex],p=+o.dataset.p;var pr=r.querySelector('.tvpris');pr.querySelector('b').textContent=fmt(p);pr.querySelector('small').textContent=o.dataset.u;if(r.querySelector('input[type=checkbox]').checked)t+=p});out.textContent=fmt(t);if(hid)hid.value=t}
-rows.forEach(function(r){r.addEventListener('change',upd)});upd()})();</script><script>(function(){var bs=[].slice.call(document.querySelectorAll('[data-panel]'));bs.forEach(function(b){b.addEventListener('click',function(){var id=b.dataset.panel,p=document.getElementById(id),open=p.hidden;bs.forEach(function(x){x.setAttribute('aria-expanded','false');document.getElementById(x.dataset.panel).hidden=true});if(open){p.hidden=false;b.setAttribute('aria-expanded','true');p.scrollIntoView({behavior:'smooth',block:'nearest'})}})})})();</script></body></html>
+function upd(){var t=0,any=false;rows.forEach(function(r){var sel=r.querySelector('select'),o=sel.options[sel.selectedIndex],p=parseInt(o.getAttribute('data-p'),10),pr=r.querySelector('.tvpris');
+if(p>0){pr.innerHTML='<b>'+fmt(p)+'</b><small>'+(o.getAttribute('data-u')||'')+'</small>';if(r.querySelector('input[type=checkbox]').checked){t+=p;any=true}}else{pr.innerHTML='<b>Pris på förfrågan</b>'}});
+if(bar){bar.hidden=!any}if(out)out.textContent=fmt(t);if(hid){hid.value=t;hid.disabled=!any}}
+rows.forEach(function(r){r.addEventListener('change',upd)});upd()})();</script></body></html>
