@@ -80,7 +80,25 @@
         ]
       ],
       "lat": 60.1459244,
-      "lng": 14.9832306
+      "lng": 14.9832306,
+      "included": [
+        [
+          "Gräsklippare",
+          "Bensin står du för"
+        ],
+        [
+          "Snöskyffel samt borste",
+          ""
+        ]
+      ],
+      "excluded": [
+        "Hemförsäkring",
+        "Elabonnemang och uppvärmning",
+        "Sophämtning",
+        "Vatten",
+        "TV-abonnemang och bredband",
+        "Snöskottning och sandning"
+      ]
     },
     {
       "id": "malmslagarvagen",
@@ -159,7 +177,25 @@
         ]
       ],
       "lat": 60.1525417,
-      "lng": 14.9727457
+      "lng": 14.9727457,
+      "included": [
+        [
+          "Gräsklippare",
+          "Bensin står du för"
+        ],
+        [
+          "Snöskyffel samt borste",
+          ""
+        ]
+      ],
+      "excluded": [
+        "Hemförsäkring",
+        "Elabonnemang och uppvärmning",
+        "Sophämtning",
+        "Vatten",
+        "TV-abonnemang och bredband",
+        "Snöskottning och sandning"
+      ]
     }
   ]
 }
