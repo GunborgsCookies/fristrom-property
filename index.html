@@ -264,6 +264,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 #admin input,#admin select,#admin textarea{font:400 16px var(--font-body);color:var(--fg);background:var(--surface);border:1px solid var(--line);padding:10px 11px;width:100%;min-height:44px;border-radius:0;min-width:0}
 #admin textarea{min-height:110px;resize:vertical}
 #admin input:focus,#admin select:focus,#admin textarea:focus{outline:3px solid var(--accent);outline-offset:0}
+#admin .ilay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:32px;align-items:start;margin-top:18px}#admin .iprev{position:sticky;top:12px}#admin .iform .frow{margin-top:0}@media(max-width:900px){#admin .ilay{grid-template-columns:1fr}#admin .iprev{position:static;order:-1}}
+#admin .istep{margin-top:26px}#admin .istep:first-child{margin-top:0}#admin .istep h3{display:flex;align-items:center;gap:12px;font-size:20px;margin:0 0 6px;text-transform:none}#admin .istep h3 span{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--accent-fg);font-size:16px}#admin .ihelp{margin:0 0 10px;color:var(--muted);font-size:15px;line-height:1.5}#admin .ilist{margin:6px 0 12px 22px;padding:0;line-height:1.7;font-size:16px}
 #admin .frow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 #admin .frow .full{grid-column:1/-1}
 @media (max-width:600px){#admin .frow{grid-template-columns:1fr}}
@@ -840,6 +842,7 @@ footer .soc .socic{margin-left:-6px}
     <div class="a-tabs" role="navigation" aria-label="Admin">
       <a href="#admin" id="t-objekt">Objekt</a>
       <a href="#admin-fakturor" id="t-fakt">Fakturor</a>
+      <a href="#admin-inlagg" id="t-inlagg">Inlägg</a>
       <a href="#admin-kopia" id="t-kopia">Kopia</a>
     </div>
 
@@ -1029,6 +1032,53 @@ footer .soc .socic{margin-left:-6px}
         </div></div></div></div>
       </div>
       <div class="ibar" id="ibar"><div><small>Att betala</small><strong id="barTot"></strong></div><button type="button" class="solid" id="pdfBtn2">Spara som PDF</button></div>
+    </div>
+
+    <!-- INLÄGG -->
+    <div class="a-pane" id="p-inlagg" hidden>
+      <h2>Skapa inlägg till Facebook</h2>
+      <p class="a-note">Här gör du en snygg bild och en färdig text. Följ stegen uppifrån och ner. Bilden till höger visar hur det blir och ändras medan du väljer. Inget läggs upp automatiskt, du bestämmer själv när du lägger ut det på Facebook.</p>
+      <div class="ilay">
+        <div class="iform">
+          <div class="istep"><h3><span>1</span>Vad ska bilden användas till?</h3>
+            <label class="full"><select id="i-format" aria-label="Vad ska bilden användas till?"><option value="post">Ett vanligt inlägg på Facebook</option><option value="cover">Omslagsbilden, den stora bilden högst upp på Facebook-sidan</option></select></label></div>
+          <div class="istep"><h3><span>2</span>Vad vill du berätta?</h3>
+            <p class="ihelp">Välj det som passar bäst. Bild och text fylls i åt dig, och du kan ändra allt efteråt.</p>
+            <label class="full"><select id="i-mall" aria-label="Vad vill du berätta?"><option value="forv">Nytt förvärv</option><option value="fore">Före och efter (två bilder)</option><option value="visning">Visning</option><option value="uthyrd">Nu uthyrd</option><option value="ny">Ny bostad</option><option value="renov">Renovering pågår</option><option value="snart">Snart ledig</option><option value="ledig">Ledig nu</option><option value="nyhet">Nyhet (fri text)</option><optgroup label="Reklam"><option value="direkt">Hyr direkt av ägaren</option><option value="intresse">Anmäl intresse</option><option value="folj">Följ oss</option></optgroup><optgroup label="Hälsningar och kontakt"><option value="jul">God jul</option><option value="nyar">Gott nytt år</option><option value="pask">God påsk</option><option value="midsommar">Glad midsommar</option><option value="kontakt">Kontakta oss</option></optgroup></select></label></div>
+          <div class="istep"><h3><span>3</span>Vilket hus gäller det?</h3>
+            <p class="ihelp">Välj ett hus i listan. Gäller det ett nytt hus som inte finns på hemsidan, välj “Ingen i listan” och skriv själv i nästa steg.</p>
+            <label class="full"><select id="i-bostad" aria-label="Vilket hus gäller det?"></select></label></div>
+          <div class="istep"><h3><span>4</span>Texten på bilden</h3>
+            <p class="ihelp">Titta på bilden till höger. Ändra orden här om något ska skrivas annorlunda.</p>
+            <div class="frow">
+              <label>Liten text överst<input id="i-etikett" maxlength="32"></label>
+              <label>Stor rubrik<input id="i-rubrik" maxlength="40"></label>
+              <label class="full">Text under rubriken<input id="i-sub" maxlength="90"></label>
+            </div></div>
+          <div class="istep"><h3><span>5</span>Bakgrund och bild</h3>
+            <label class="full">Bakgrund<select id="i-bg" aria-label="Bakgrund"><option value="navy">Marinblå (Friströms färg)</option><option value="ljus">Ljus</option><option value="foto">Bilden över hela ytan</option></select></label>
+            <p class="ihelp" style="margin-top:8px">Allt annat ser likadant ut varje gång: samma typsnitt, samma guldfärgade etikett, logotypen nere till vänster och friström.se nere till höger. Det gör att alla ser att inlägget kommer från Friström.</p>
+            <p class="ihelp">Välj en bild som redan finns på hemsidan, eller ladda upp en egen från din telefon eller dator. Vill du bara ha text väljer du “Ingen bild”.</p>
+            <div class="frow">
+              <label class="full">Bild från hemsidan<select id="i-foto"></select></label>
+              <label class="full" id="i-foto2w" hidden>Bild “Efter”<select id="i-foto2"></select></label>
+              <div class="full"><button type="button" id="i-fil-btn">Välj en egen bild från din enhet</button><input type="file" id="i-fil" accept="image/*"><span id="i-fil-n" class="ihelp" style="margin-left:10px"></span></div>
+              <label class="gh-rem full" style="display:flex"><input type="checkbox" id="i-vis" style="width:auto;min-height:0"> Kryssa i om bilden visar hur huset ska bli och inte hur det ser ut nu. Då skrivs ordet “Visionsbild” på bilden.</label>
+            </div></div>
+          <div class="istep"><h3><span>6</span>Spara bilden</h3>
+            <p class="ihelp">Tryck på knappen. Bilden sparas på din enhet, oftast i mappen “Hämtade filer” eller “Nedladdningar”, eller bland bilderna i telefonen.</p>
+            <div class="a-bar" style="margin-top:8px"><button type="button" class="solid" id="i-dl">Spara bilden</button></div></div>
+          <div class="istep"><h3><span>7</span>Texten till inlägget</h3>
+            <p class="ihelp">Det här är texten som du skriver tillsammans med bilden på Facebook. Läs igenom den och ändra om du vill. Tryck sedan på knappen så kopieras den.</p>
+            <label class="full"><textarea id="i-text" rows="7" aria-label="Text till Facebook"></textarea></label>
+            <div class="a-bar" style="margin-top:8px"><button type="button" id="i-copy">Kopiera texten</button></div>
+            <p class="a-msg" id="i-msg" role="status"></p></div>
+          <div class="istep"><h3><span>8</span>Lägg upp på Facebook</h3>
+            <ol class="ilist"><li>Öppna Facebook och gå till Friströms sida.</li><li>Tryck på “Skapa inlägg”.</li><li>Tryck på “Foto/video” och välj bilden du sparade i steg 6.</li><li>Klicka i textrutan och klistra in texten (håll in Ctrl och tryck V, eller tryck länge på telefonen och välj “Klistra in”).</li><li>Läs igenom och tryck på “Publicera”.</li></ol>
+            <p class="ihelp">Gäller det omslagsbilden gör du så här istället: gå till Friströms sida, tryck på kameran vid den stora bilden högst upp och välj “Ladda upp foto”.</p></div>
+        </div>
+        <div class="iprev"><canvas id="i-cv" width="1080" height="1080" style="width:100%;height:auto;border:1px solid var(--line);display:block" role="img" aria-label="Förhandsvisning av bilden"></canvas></div>
+      </div>
     </div>
 
     <!-- SÄKERHETSKOPIA -->
@@ -1677,17 +1727,174 @@ var LOGO_DARK='img-e4b5486d36.png',LOGO_LIGHT='img-f912b2d308.png';
     $('a-login').hidden=inn;$('al-out').hidden=!inn;
     var nt=document.querySelector('#admin .a-note');if(nt)nt.hidden=!inn;
     var nv=document.querySelector('#admin .a-tabs');if(nv)nv.hidden=!inn;
-    if(!inn){['objekt','fakt','kopia'].forEach(function(k){$('p-'+k).hidden=true;});window.scrollTo(0,0);return;}
-    var tab=h==='admin-fakturor'?'fakt':(h==='admin-kopia'?'kopia':'objekt');
-    ['objekt','fakt','kopia'].forEach(function(k){
+    if(!inn){['objekt','fakt','inlagg','kopia'].forEach(function(k){var e=$('p-'+k);if(e)e.hidden=true;});window.scrollTo(0,0);return;}
+    var tab=h==='admin-fakturor'?'fakt':(h==='admin-kopia'?'kopia':(h==='admin-inlagg'?'inlagg':'objekt'));
+    ['objekt','fakt','inlagg','kopia'].forEach(function(k){
       $('p-'+k).hidden=(k!==tab);
       var t=$('t-'+k);if(k===tab)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current');
     });
     if(tab==='objekt'&&$('o-form').hidden)renderOList();
     if(tab==='fakt')setTimeout(ifit,0);
+    if(tab==='inlagg')inlInit();
     window.scrollTo(0,0);
   }
   window.showAdmin=showAdmin;
+  /* ---------- inlägg (bild + text till Facebook) ---------- */
+  var INL={ready:false};
+  function inlList(){return LISTINGS.filter(function(l){return l.state!=='draft';});}
+  function inlCur(){var id=$('i-bostad').value;if(id==='')return null;return inlList().filter(function(l){return l.id===id;})[0]||inlList()[0]||null;}
+  function inlExtra(l,k){var r=(l.extra||[]).filter(function(x){return x&&String(x[0]).toLowerCase()===k;})[0];return r?String(r[1]):'';}
+  function inlFacts(l){
+    var p=[],sv=inlExtra(l,'sovrum');
+    if(sv)p.push(sv+' sovrum');if(l.size)p.push(l.size+' m²');if(l.plot)p.push(l.plot);
+    return p.join(' · ');
+  }
+  function inlHead(l){var c=l&&l.city?l.city:'';return c?'Villa i '+c:((l&&l.title)||'');}
+  var INL_AD={jul:['Hälsning','God jul','Tack för i år','God jul önskar Friström! Tack för i år.'],nyar:['Hälsning','Gott nytt år','Tack för i år','Gott nytt år önskar Friström! Tack för i år.'],pask:['Hälsning','God påsk','önskar Friström','God påsk önskar Friström!'],midsommar:['Hälsning','Glad midsommar','önskar Friström','Glad midsommar önskar Friström!'],kontakt:['Kontakta oss','Hör av dig','070-253 92 11','Har du frågor om våra bostäder? Ring oss på 070-253 92 11 eller skriv till niclas.fristroem@live.se. Mer finns på friström.se'],direkt:['Hyr direkt','Hyr direkt av ägaren','Personlig kontakt från visning till inflyttning','Hyr direkt av fastighetsägaren. Du har personlig kontakt med oss genom hela processen, från första visningen till dess att du flyttar in.\n\nLäs mer på friström.se'],intresse:['Intresseanmälan','Anmäl intresse','Du kan anmäla intresse redan innan bostaden är klar','Du kan anmäla intresse redan innan en bostad är klar. Gå in på friström.se, öppna bostaden och fyll i intresseanmälan.'],folj:['Följ oss','Nya bostäder och nyheter','Här delar vi nya bostäder och renoveringar','Följ oss för nya bostäder och nyheter om våra renoveringar. Mer finns på friström.se']};
+  var INL_T={fore:'Före och efter',visning:'Visning',uthyrd:'Nu uthyrd',forv:'Nytt förvärv',ny:'Ny bostad',renov:'Renovering pågår',snart:'Snart ledig',ledig:'Ledig nu',nyhet:'Nytt'};
+  function inlPhotos(l){
+    var o=[['','Ingen bild, bara text']];
+    if(INL.own)o.push([INL.own,'Egen bild']);
+    if(!l)return o;
+    var m=resolveImg(l.image);if(m)o.push([m,'Huvudbild']);
+    var b=resolveImg(l.before);if(b)o.push([b,'Före-bild']);
+    (l.gallery||[]).forEach(function(g,i){var r=resolveImg(g);if(r)o.push([r,'Galleri '+(i+1)]);});
+    return o;
+  }
+  function inlFill(full){
+    var l=inlCur(),m=$('i-mall').value;
+    if(full){
+      $('i-etikett').value=INL_T[m]||'';
+      if(INL_AD[m]){$('i-etikett').value=INL_AD[m][0];$('i-rubrik').value=INL_AD[m][1];$('i-sub').value=INL_AD[m][2];}
+      else if(m==='nyhet'){$('i-rubrik').value='';$('i-sub').value='';}
+      else{$('i-rubrik').value=inlHead(l);$('i-sub').value=l?inlFacts(l):'';}
+      if(m==='forv'&&!l){$('i-rubrik').value='';$('i-sub').value='';}
+      if(m==='visning')$('i-sub').value='';
+      if(m==='uthyrd')$('i-sub').value='Tack för visat intresse';
+    }
+    var f=$('i-foto'),old=f.value;
+    f.innerHTML=inlPhotos(l).map(function(o){return '<option value="'+esc(o[0])+'">'+esc(o[1])+'</option>';}).join('');
+    if(full&&(m==='renov')&&f.options.length>1)f.selectedIndex=1;
+    if(full&&INL_AD[m])f.selectedIndex=0;
+    if(INL.own&&full)for(var q=0;q<f.options.length;q++)if(f.options[q].value===INL.own)f.selectedIndex=q;
+    var f2=$('i-foto2');if(f2){f2.innerHTML=f.innerHTML;var fo=m==='fore';$('i-foto2w').hidden=!fo;
+      if(full&&fo){var bi=-1,ai=-1;for(var z=0;z<f.options.length;z++){if(f.options[z].text==='Före-bild')bi=z;if(f.options[z].text==='Huvudbild')ai=z;}
+        if(bi>-1)f.selectedIndex=bi;else if(f.options.length>1)f.selectedIndex=1;
+        if(ai>-1)f2.selectedIndex=ai;else if(f2.options.length>2)f2.selectedIndex=2;}}
+    $('i-sub').placeholder=m==='visning'?'Till exempel: Lördag kl. 11':'';
+    inlDraw();inlText();
+  }
+  function inlText(){
+    var l=inlCur(),m=$('i-mall').value,h=$('i-rubrik').value.trim(),sub=$('i-sub').value.trim(),url='friström.se'+(l&&m!=='nyhet'?'/'+(l.slug||l.id):'');
+    var t='';
+    if(INL_AD[m])t=INL_AD[m][3];
+    else if(m==='nyhet')t=(h?h+'\n\n':'')+(sub?sub+'\n\n':'')+'Läs mer på friström.se';
+    else if(m==='fore'){t='Före och efter: '+h+'\n'+(sub?sub+'\n':'')+'\nFölj renoveringen på '+url;}
+    else if(m==='visning'){t='Visning: '+h+'\n'+(sub?sub+'\n':'')+'\nAnmäl intresse på '+url+' eller ring oss på 070-253 92 11.';}
+    else if(m==='uthyrd'){t='Nu är '+h+' uthyrd. Tack till alla som visat intresse!\n\nFölj oss för fler bostäder: friström.se';}
+    else if(m==='forv'){
+      t='Nytt förvärv: '+h+'\n'+(sub?sub+'\n':'')+'\nVi förvärvar, renoverar och förvaltar bostadsfastigheter. Följ oss på friström.se och här så ser du hur huset utvecklas.';
+    }
+    else{
+      var intro={forv:'Nytt förvärv',ny:'Ny bostad hos oss',renov:'Renovering pågår',snart:'Snart ledig att hyra',ledig:'Ledig att hyra'}[m];
+      t=intro+': '+h+'\n'+(sub?sub+'\n':'')+'\nVi hyr ut direkt, utan mellanhänder. Läs mer och anmäl intresse: '+url;
+    }
+    $('i-text').value=t+'\n\nFriström Development AB';
+  }
+  function inlWrap(ctx,words,w){
+    var lines=[],cur='';
+    words.forEach(function(x){var t=cur?cur+' '+x:x;if(ctx.measureText(t).width>w&&cur){lines.push(cur);cur=x;}else cur=t;});
+    if(cur)lines.push(cur);return lines;
+  }
+
+  function inlCols(){var bg=$('i-bg')?$('i-bg').value:'navy',l=bg==='ljus';return {bg:bg,light:l,fill:l?'#FBF8F2':'#0B2240',fg:l?'#0B2240':'#fff',mu:l?'#46536A':'#DCE3EC',logo:l?INL.logoD:INL.logo};}
+  function inlCoverPhoto(ctx,img,w,h){var r=Math.max(w/img.naturalWidth,h/img.naturalHeight),dw=img.naturalWidth*r,dh=img.naturalHeight*r;ctx.drawImage(img,(w-dw)/2,(h-dh)/2,dw,dh);var g=ctx.createLinearGradient(0,0,0,h);g.addColorStop(0,'rgba(11,34,64,.55)');g.addColorStop(1,'rgba(11,34,64,.88)');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);}
+  function inlCover(ctx,w,h,img){
+    var F='"Barlow Condensed","Roboto Condensed","Arial Narrow",sans-serif',B='Inter,Arial,sans-serif';
+    var C=inlCols();ctx.letterSpacing='0px';ctx.textAlign='left';ctx.fillStyle=C.bg==='foto'?'#0B2240':C.fill;ctx.fillRect(0,0,w,h);if(C.bg==='foto'&&img&&img.naturalWidth){inlCoverPhoto(ctx,img,w,h);C={fg:'#fff',mu:'#DCE3EC',logo:INL.logo,light:false};}
+    var label=$('i-etikett').value.toUpperCase(),head=$('i-rubrik').value.toUpperCase().trim(),sub=$('i-sub').value.trim(),lg=C.logo,x=230;
+    if(lg&&lg.complete&&lg.naturalWidth){var lh=170,lw=lg.naturalWidth*lh/lg.naturalHeight;ctx.drawImage(lg,x,(h-lh)/2,lw,lh);x+=lw+70;}
+    ctx.fillStyle=C.light?'rgba(11,34,64,.25)':'rgba(255,255,255,.25)';ctx.fillRect(x,h/2-110,3,220);x+=70;
+    var tw=w-x-200,y=h/2-70;
+    if(label){ctx.fillStyle='#B8863D';ctx.font='600 26px '+B;ctx.letterSpacing='5px';ctx.fillText(label,x,y);ctx.letterSpacing='0px';}
+    var sz=96;ctx.font='700 '+sz+'px '+F;while(head&&ctx.measureText(head).width>tw&&sz>40){sz-=4;ctx.font='700 '+sz+'px '+F;}
+    ctx.fillStyle=C.fg;y+=sz*.95;ctx.fillText(head,x,y);
+    ctx.fillStyle=C.mu;ctx.font='500 32px '+B;inlWrap(ctx,sub.split(' '),tw).slice(0,2).forEach(function(t){y+=46;ctx.fillText(t,x,y);});
+    ctx.fillStyle='#B8863D';ctx.font='500 28px '+B;ctx.letterSpacing='1px';ctx.fillText('friström.se',x,h/2+135);ctx.letterSpacing='0px';
+  }
+  function inlDraw(img,img2){
+    var cv=$('i-cv');if(!cv)return;
+    var cover=$('i-format')&&$('i-format').value==='cover',CW=cover?1640:1080,CH=cover?624:1080;
+    if(cv.width!==CW||cv.height!==CH){cv.width=CW;cv.height=CH;}
+    var ctx=cv.getContext('2d'),W=1080,NAVY='#0B2240',GOLD='#B8863D';
+    var src=$('i-foto').value,C=inlCols(),withPhoto=!!src,fullBg=C.bg==='foto';
+    if(cover&&!(fullBg&&withPhoto)){inlCover(ctx,cv.width,cv.height);return;}
+    var two=!cover&&$('i-mall').value==='fore'&&!!$('i-foto2').value;
+    if(withPhoto&&!img){
+      var im=new Image();im.onload=function(){inlDraw(im,img2);};im.onerror=function(){inlDraw(null,img2);};im.src=src;
+      if(!im.complete)return; img=im;
+    }
+    if(two&&!img2){
+      var im2=new Image();im2.onload=function(){inlDraw(img,im2);};im2.onerror=function(){inlDraw(img,null);};im2.src=$('i-foto2').value;
+      if(!im2.complete)return; img2=im2;
+    }
+    if(cover){inlCover(ctx,cv.width,cv.height,img);return;}
+    var F='"Barlow Condensed","Roboto Condensed","Arial Narrow",sans-serif',B='Inter,Arial,sans-serif';
+    ctx.letterSpacing='0px';ctx.fillStyle=fullBg?NAVY:C.fill;ctx.fillRect(0,0,W,W);ctx.textBaseline='alphabetic';
+    if(fullBg&&withPhoto&&img&&img.naturalWidth){inlCoverPhoto(ctx,img,W,W);C={fg:'#fff',mu:'#DCE3EC',logo:INL.logo,light:false};}
+    var label=$('i-etikett').value.toUpperCase(),head=$('i-rubrik').value.toUpperCase().trim(),sub=$('i-sub').value.trim();
+    var y;
+    if(withPhoto&&img&&img.naturalWidth&&!fullBg){
+      var PH=560,r=Math.max(W/img.naturalWidth,PH/img.naturalHeight),dw=img.naturalWidth*r,dh=img.naturalHeight*r;
+      if(two&&img2&&img2.naturalWidth){
+        var HW=(W-6)/2;[[img,0],[img2,HW+6]].forEach(function(a){var im=a[0],r2=Math.max(HW/im.naturalWidth,PH/im.naturalHeight),w2=im.naturalWidth*r2,h2=im.naturalHeight*r2;ctx.save();ctx.beginPath();ctx.rect(a[1],0,HW,PH);ctx.clip();ctx.drawImage(im,a[1]+(HW-w2)/2,(PH-h2)/2,w2,h2);ctx.restore();});
+        ctx.font='600 20px '+B;ctx.letterSpacing='1.6px';[['FÖRE',0],['EFTER',HW+6]].forEach(function(a){var tw2=ctx.measureText(a[0]).width;ctx.fillStyle=NAVY;ctx.fillRect(a[1]+24,24,tw2+28,36);ctx.fillStyle='#fff';ctx.fillText(a[0],a[1]+38,48);});ctx.letterSpacing='0px';
+      }else{ctx.save();ctx.beginPath();ctx.rect(0,0,W,PH);ctx.clip();ctx.drawImage(img,(W-dw)/2,(PH-dh)/2,dw,dh);ctx.restore();}
+      if($('i-vis').checked){ctx.font='600 20px '+B;ctx.letterSpacing='1.2px';var tw=ctx.measureText('Visionsbild').width;ctx.fillStyle=NAVY;ctx.fillRect(24,24,tw+28,36);ctx.fillStyle='#fff';ctx.fillText('Visionsbild',38,48);ctx.letterSpacing='0px';}
+      y=PH+44+26;
+      ctx.fillStyle=GOLD;ctx.font='600 26px '+B;ctx.letterSpacing='5.2px';ctx.fillText(label,72,y);ctx.letterSpacing='0px';y+=26;
+      var sz=112;ctx.font='700 '+sz+'px '+F;while(ctx.measureText(head).width>W-144&&sz>40){sz-=4;ctx.font='700 '+sz+'px '+F;}
+      y+=sz*.86;ctx.fillStyle=C.fg;ctx.fillText(head,72,y);y+=34;
+      ctx.fillStyle=C.mu;ctx.font='500 32px '+B;inlWrap(ctx,sub.split(' '),W-144).slice(0,2).forEach(function(t){y+=34;ctx.fillText(t,72,y);y+=10;});
+    }else{
+      y=96+24;
+      ctx.fillStyle=GOLD;ctx.font='600 28px '+B;ctx.letterSpacing='5.6px';ctx.fillText(label,72,y);ctx.letterSpacing='0px';y+=34;
+      var s2=190,lines;
+      for(;s2>=60;s2-=6){ctx.font='700 '+s2+'px '+F;lines=inlWrap(ctx,head.split(/\s+/).filter(Boolean),W-144);if(lines.length<=3&&lines.every(function(t){return ctx.measureText(t).width<=W-144;}))break;}
+      ctx.fillStyle=C.fg;(lines||[]).forEach(function(t){y+=s2*.88;ctx.fillText(t,72,y);y+=s2*.1;});
+      y+=40;ctx.fillStyle=GOLD;ctx.fillRect(72,y,120,6);y+=44;
+      ctx.fillStyle=C.mu;ctx.font='500 36px '+B;inlWrap(ctx,sub.split(' '),W-144).slice(0,4).forEach(function(t){y+=40;ctx.fillText(t,72,y);y+=8;});
+    }
+    var lg=C.logo;
+    if(lg&&lg.complete&&lg.naturalWidth){var lh=70,lw=lg.naturalWidth*lh/lg.naturalHeight;ctx.drawImage(lg,72,W-60-lh,lw,lh);}
+    ctx.fillStyle=C.mu;ctx.font='400 30px '+B;ctx.letterSpacing='1.2px';ctx.textAlign='right';ctx.fillText('friström.se',W-72,W-60-8);ctx.textAlign='left';ctx.letterSpacing='0px';
+  }
+  function inlInit(){
+    if(!INL.ready){
+      INL.ready=true;
+      INL.logo=new Image();INL.logo.onload=function(){inlDraw();};INL.logo.src=LOGO_LIGHT;INL.logoD=new Image();INL.logoD.onload=function(){inlDraw();};INL.logoD.src=LOGO_DARK;
+      var fl=[document.fonts&&document.fonts.load('700 100px "Barlow Condensed"'),document.fonts&&document.fonts.load('600 20px Inter'),document.fonts.load('400 20px Inter'),document.fonts&&document.fonts.load('500 20px Inter')];
+      Promise.all(fl).then(function(){inlDraw();},function(){});
+      document.addEventListener('input',function(e){var t=e.target;if(!t||!t.closest||!t.closest('#p-inlagg'))return;
+        if(t.id==='i-format'){if(t.value==='cover'){$('i-etikett').value='Äger & förvaltar';$('i-rubrik').value='Friström';$('i-sub').value='Vi förvärvar, renoverar och hyr ut bostäder';}else inlFill(true);inlDraw();inlText();}else if(t.id==='i-mall'){inlFill(true);}else if(t.id==='i-bostad'){inlFill(true);}else if(t.id==='i-foto'||t.id==='i-foto2'||t.id==='i-bg'){inlDraw();}else if(t.id==='i-text'){}else{inlDraw();inlText();}});
+      document.addEventListener('change',function(e){var t=e.target;if(t&&t.id==='i-vis')inlDraw();
+        if(t&&t.id==='i-fil'&&t.files&&t.files[0]){var fr=new FileReader();fr.onload=function(){INL.own=fr.result;$('i-fil-n').textContent=t.files[0].name;inlFill(false);var f=$('i-foto');for(var q=0;q<f.options.length;q++)if(f.options[q].value===INL.own)f.selectedIndex=q;inlDraw();};fr.readAsDataURL(t.files[0]);}});
+      document.addEventListener('click',function(e){var t=e.target&&e.target.closest?e.target.closest('#i-dl,#i-copy,#i-fil-btn'):null;if(!t)return;
+        if(t.id==='i-fil-btn'){$('i-fil').click();return;}
+        var msg=$('i-msg');
+        if(t.id==='i-dl'){Promise.resolve(document.fonts&&document.fonts.ready).then(function(){$('i-cv').toBlob(function(b){var u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=($('i-format').value==='cover'?'fristrom-omslag.png':'fristrom-inlagg.png');document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},4000);msg.textContent='Bilden är nedladdad.';},'image/png');});}
+        else{var ta=$('i-text');var ok=function(){msg.textContent='Texten är kopierad.';},no=function(){ta.select();msg.textContent='Markera och kopiera texten själv.';};
+          if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(ta.value).then(ok,no);else no();}
+      });
+    }
+    var sel=$('i-bostad'),keep=sel.value;
+    sel.innerHTML='<option value="">Ingen i listan, skriver själv</option>'+inlList().map(function(l){return '<option value="'+esc(l.id)+'">'+esc(l.title||l.city||l.id)+'</option>';}).join('');
+    if(keep!=null&&keep!=='')sel.value=keep;else if(!INL.chosen&&sel.options.length>1)sel.selectedIndex=1;
+    INL.chosen=true;
+    var l=inlCur();if(l&&!$('i-rubrik').value){var st=l.state==='renov'?'renov':(l.state==='soon'?'snart':'ny');$('i-mall').value=st;}
+    inlFill(!$('i-rubrik').value);
+  }
+
 
   /* ---------- objekt ---------- */
   var lastOk=true,oEditing='',oImg={image:'',before:'',gallery:[]},oType='sale',pickTarget='image';
