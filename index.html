@@ -241,7 +241,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 #admin .a-top h1{font-size:clamp(34px,5vw,52px);text-transform:uppercase}
 #admin .a-top .back{margin-top:0}
 #admin .a-note{margin-top:10px;color:var(--muted);font-size:14px;max-width:70ch}
-#admin .a-tabs{display:flex;gap:0;margin-top:22px;border-bottom:2px solid var(--fg);overflow-x:auto;scrollbar-width:none}
+#admin .a-tabs{display:flex;gap:0;margin-top:22px;border-bottom:2px solid var(--fg);overflow-x:auto;scrollbar-width:none;position:sticky;top:var(--ath,62px);z-index:30;background:var(--bg)}
 #admin .a-tabs::-webkit-scrollbar{display:none}
 #admin .a-tabs a{padding:12px 20px;font-weight:600;font-size:14px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:var(--muted);white-space:nowrap;border-bottom:4px solid transparent;margin-bottom:-2px}
 #admin .a-tabs a[aria-current="page"]{color:var(--fg);border-bottom-color:var(--accent)}
@@ -264,7 +264,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 #admin input,#admin select,#admin textarea{font:400 16px var(--font-body);color:var(--fg);background:var(--surface);border:1px solid var(--line);padding:10px 11px;width:100%;min-height:44px;border-radius:0;min-width:0}
 #admin textarea{min-height:110px;resize:vertical}
 #admin input:focus,#admin select:focus,#admin textarea:focus{outline:3px solid var(--accent);outline-offset:0}
-#admin .ilay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:32px;align-items:start;margin-top:18px}#admin .iprev{position:sticky;top:12px}#admin .iform .frow{margin-top:0}@media(max-width:900px){#admin .ilay{grid-template-columns:1fr}#admin .iprev{position:static;order:-1}}
+#admin .ilay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:32px;align-items:start;margin-top:18px}#admin .iprev{position:sticky;top:calc(var(--ath,62px) + 62px)}#admin .iform .frow{margin-top:0}@media(max-width:900px){#admin .ilay{grid-template-columns:1fr}#admin .iprev{position:static;order:-1}}
 #admin .istep{margin-top:26px}#admin .istep:first-child{margin-top:0}#admin .istep h3{display:flex;align-items:center;gap:12px;font-size:20px;margin:0 0 6px;text-transform:none}#admin .istep h3 span{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--accent-fg);font-size:16px}#admin .ihelp{margin:0 0 10px;color:var(--muted);font-size:15px;line-height:1.5}#admin .ilist{margin:6px 0 12px 22px;padding:0;line-height:1.7;font-size:16px}
 #admin .frow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 #admin .frow .full{grid-column:1/-1}
@@ -1736,8 +1736,11 @@ var LOGO_DARK='img-e4b5486d36.png',LOGO_LIGHT='img-f912b2d308.png';
     if(tab==='objekt'&&$('o-form').hidden)renderOList();
     if(tab==='fakt')setTimeout(ifit,0);
     if(tab==='inlagg')inlInit();
+    setAth();
     window.scrollTo(0,0);
   }
+  function setAth(){var h=document.querySelector('header.top'),a=$('admin');if(!h||!a||a.hidden)return;a.style.setProperty('--ath',Math.max(0,Math.round(h.getBoundingClientRect().bottom))+'px');}
+  window.addEventListener('resize',setAth);window.addEventListener('scroll',setAth,{passive:true});
   window.showAdmin=showAdmin;
   /* ---------- inlägg (bild + text till Facebook) ---------- */
   var INL={ready:false};
