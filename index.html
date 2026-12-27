@@ -648,6 +648,8 @@ footer .fc a.adm{color:var(--muted)}
   header.top .brand .payoff span:last-child{margin-right:-.12em}
   header.top .wrap{padding-block:14px 4px;gap:10px}
 }
+/* dator: lika mycket luft över och under loggan och menyn */
+@media (min-width:761px){header.top .wrap{padding-block:20px!important}}
 /* mobil: loggan scrollar bort, menyraden ligger kvar */
 @media (max-width:760px){
   header.top{top:calc(env(safe-area-inset-top,0px) - var(--hoff,0px))}
