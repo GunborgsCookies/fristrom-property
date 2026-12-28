@@ -1073,6 +1073,8 @@ footer .soc .socic{margin-left:-6px}
             <div class="a-bar" style="margin-top:8px"><button type="button" class="solid" id="i-dl">Spara bilden</button></div></div>
           <div class="istep"><h3><span>7</span>Texten till inlägget</h3>
             <p class="ihelp">Det här är texten som du skriver tillsammans med bilden på Facebook. Läs igenom den och ändra om du vill. Tryck sedan på knappen så kopieras den.</p>
+            <label class="full">Länk i texten<select id="i-lank" aria-label="Länk i texten"></select></label>
+            <p class="ihelp" style="margin-top:6px">Välj vilken sida på friström.se som folk ska komma till när de trycker på länken. “Automatiskt” väljer sidan för huset du valde i steg 3.</p>
             <label class="full"><textarea id="i-text" rows="7" aria-label="Text till Facebook"></textarea></label>
             <div class="a-bar" style="margin-top:8px"><button type="button" id="i-copy">Kopiera texten</button></div>
             <p class="a-msg" id="i-msg" role="status"></p></div>
@@ -1805,6 +1807,8 @@ var LOGO_DARK='img-e4b5486d36.png',LOGO_LIGHT='img-f912b2d308.png';
       var intro={forv:'Nytt förvärv',ny:'Ny bostad hos oss',renov:'Renovering pågår',snart:'Snart ledig att hyra',ledig:'Ledig att hyra'}[m];
       t=intro+': '+h+'\n'+(sub?sub+'\n':'')+'\nVi hyr ut direkt, utan mellanhänder. Läs mer och anmäl intresse: '+url;
     }
+    var lk=$('i-lank')?$('i-lank').value:'auto';
+    if(lk!=='auto'&&$('i-lank').options.length)t=t.replace(/friström\.se(\/[A-Za-z0-9#_-]+)?/g,'friström.se'+lk);
     $('i-text').value=t+'\n\nFriström Development AB';
   }
   function inlWrap(ctx,words,w){
@@ -1897,6 +1901,8 @@ var LOGO_DARK='img-e4b5486d36.png',LOGO_LIGHT='img-f912b2d308.png';
     sel.innerHTML='<option value="">Ingen i listan, skriver själv</option>'+inlList().map(function(l){return '<option value="'+esc(l.id)+'">'+esc(l.title||l.city||l.id)+'</option>';}).join('');
     if(keep!=null&&keep!=='')sel.value=keep;else if(!INL.chosen&&sel.options.length>1)sel.selectedIndex=1;
     INL.chosen=true;
+    var lsel=$('i-lank');if(lsel){var lhad=lsel.options.length>0,lkeep=lsel.value;lsel.innerHTML='<option value="auto">Automatiskt (följer huset i steg 3)</option><option value="">Startsidan, friström.se</option>'+inlList().map(function(l){return '<option value="/'+esc(l.slug||l.id)+'">'+esc(l.title||l.city||l.id)+' (egen sida)</option>';}).join('')+'<option value="/#hyresgast">Sidan för hyresgäster</option><option value="/#hyra">Så hyr du</option><option value="/#objekt">Alla bostäder</option>';
+      if(lhad)for(var q2=0;q2<lsel.options.length;q2++)if(lsel.options[q2].value===lkeep)lsel.selectedIndex=q2;}
     var l=inlCur();if(l&&!$('i-rubrik').value){var st=l.state==='renov'?'renov':(l.state==='soon'?'snart':'ny');$('i-mall').value=st;}
     inlFill(!$('i-rubrik').value);
   }
