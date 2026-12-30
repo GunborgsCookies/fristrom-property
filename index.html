@@ -1070,7 +1070,13 @@ footer .soc .socic{margin-left:-6px}
             </div></div>
           <div class="istep"><h3><span>5</span>Bakgrund och bild</h3>
             <label class="full">Bakgrund<select id="i-bg" aria-label="Bakgrund"><option value="navy">Marinblå (Friströms färg)</option><option value="ljus">Ljus</option><option value="foto">Bilden över hela ytan</option></select></label>
-            <p class="ihelp" style="margin-top:8px">Allt annat ser likadant ut varje gång: samma typsnitt, samma guldfärgade etikett, logotypen nere till vänster och friström.se nere till höger. Det gör att alla ser att inlägget kommer från Friström.</p>
+            <div class="frow" style="margin-top:8px">
+              <label>Storlek på rubriken<select id="i-storlek"><option value="stor">Stor</option><option value="mellan">Mellan</option><option value="liten">Liten</option></select></label>
+              <label>Var texten står<select id="i-plats"><option value="topp">Överst</option><option value="mitten">Mitten</option><option value="botten">Nederst</option></select></label>
+              <label>Färg på rubriken<select id="i-farg"><option value="std">Standard</option><option value="guld">Guld</option></select></label>
+              <label>Hur mörk bilden är<select id="i-morker"><option value="norm">Normal</option><option value="ljus">Ljusare</option><option value="mork">Mörkare</option></select></label>
+            </div>
+            <p class="ihelp" style="margin-top:8px">Logotypen nere till vänster och friström.se nere till höger ligger alltid kvar på samma ställe, och texten hamnar aldrig över dem. Det gör att alla ser att inlägget kommer från Friström. Valen ovan gäller vanliga inlägg, inte omslagsbilden.</p>
             <p class="ihelp">Välj en bild som redan finns på hemsidan, eller ladda upp en egen från din telefon eller dator. Vill du bara ha text väljer du “Ingen bild”.</p>
             <div class="frow">
               <label class="full">Bild från hemsidan<select id="i-foto"></select></label>
@@ -1841,7 +1847,7 @@ var LOGO_DARK='img-e4b5486d36.png',LOGO_LIGHT='img-f912b2d308.png';
   }
 
   function inlCols(){var bg=$('i-bg')?$('i-bg').value:'navy',l=bg==='ljus';return {bg:bg,light:l,fill:l?'#FBF8F2':'#0B2240',fg:l?'#0B2240':'#fff',mu:l?'#46536A':'#DCE3EC',logo:l?INL.logoD:INL.logo};}
-  function inlCoverPhoto(ctx,img,w,h){var r=Math.max(w/img.naturalWidth,h/img.naturalHeight),dw=img.naturalWidth*r,dh=img.naturalHeight*r;ctx.drawImage(img,(w-dw)/2,(h-dh)/2,dw,dh);var g=ctx.createLinearGradient(0,0,0,h);g.addColorStop(0,'rgba(11,34,64,.55)');g.addColorStop(1,'rgba(11,34,64,.88)');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);}
+  function inlCoverPhoto(ctx,img,w,h){var r=Math.max(w/img.naturalWidth,h/img.naturalHeight),dw=img.naturalWidth*r,dh=img.naturalHeight*r;ctx.drawImage(img,(w-dw)/2,(h-dh)/2,dw,dh);var g=ctx.createLinearGradient(0,0,0,h);var dk=$('i-morker')?$('i-morker').value:'norm',a0=dk==='ljus'?.25:dk==='mork'?.72:.55,a1=dk==='ljus'?.6:dk==='mork'?.96:.88;g.addColorStop(0,'rgba(11,34,64,'+a0+')');g.addColorStop(1,'rgba(11,34,64,'+a1+')');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);}
   function inlCover(ctx,w,h,img){
     var F='"Barlow Condensed","Roboto Condensed","Arial Narrow",sans-serif',B='Inter,Arial,sans-serif';
     var C=inlCols();ctx.letterSpacing='0px';ctx.textAlign='left';ctx.fillStyle=C.bg==='foto'?'#0B2240':C.fill;ctx.fillRect(0,0,w,h);if(C.bg==='foto'&&img&&img.naturalWidth){inlCoverPhoto(ctx,img,w,h);C={fg:'#fff',mu:'#DCE3EC',logo:INL.logo,light:false};}
@@ -1890,13 +1896,17 @@ var LOGO_DARK='img-e4b5486d36.png',LOGO_LIGHT='img-f912b2d308.png';
       y+=sz*.86;ctx.fillStyle=C.fg;ctx.fillText(head,72,y);y+=34;
       ctx.fillStyle=C.mu;ctx.font='500 32px '+B;inlWrap(ctx,sub.split(' '),W-144).slice(0,2).forEach(function(t){y+=34;ctx.fillText(t,72,y);y+=10;});
     }else{
-      y=96+24;
-      ctx.fillStyle=GOLD;ctx.font='600 28px '+B;ctx.letterSpacing='5.6px';ctx.fillText(label,72,y);ctx.letterSpacing='0px';y+=34;
-      var s2=190,lines;
+      var s2=({stor:190,mellan:130,liten:90})[$('i-storlek').value]||190,lines;
       for(;s2>=60;s2-=6){ctx.font='700 '+s2+'px '+F;lines=inlWrap(ctx,head.split(/\s+/).filter(Boolean),W-144);if(lines.length<=3&&lines.every(function(t){return ctx.measureText(t).width<=W-144;}))break;}
-      ctx.fillStyle=C.fg;(lines||[]).forEach(function(t){y+=s2*.88;ctx.fillText(t,72,y);y+=s2*.1;});
+      var subL=inlWrap((ctx.font='500 36px '+B,ctx),sub.split(' '),W-144).slice(0,4);
+      var yEnd=120+34+(lines||[]).length*(s2*.98)+84+subL.length*48,off=0,pl=$('i-plats').value;
+      if(pl==='mitten')off=Math.max(0,(72+900)/2-(96+yEnd)/2);else if(pl==='botten')off=Math.max(0,900-yEnd);
+      y=96+24+off;
+      ctx.fillStyle=GOLD;ctx.font='600 28px '+B;ctx.letterSpacing='5.6px';ctx.fillText(label,72,y);ctx.letterSpacing='0px';y+=34;
+      ctx.font='700 '+s2+'px '+F;
+      ctx.fillStyle=$('i-farg').value==='guld'?GOLD:C.fg;(lines||[]).forEach(function(t){y+=s2*.88;ctx.fillText(t,72,y);y+=s2*.1;});
       y+=40;ctx.fillStyle=GOLD;ctx.fillRect(72,y,120,6);y+=44;
-      ctx.fillStyle=C.mu;ctx.font='500 36px '+B;inlWrap(ctx,sub.split(' '),W-144).slice(0,4).forEach(function(t){y+=40;ctx.fillText(t,72,y);y+=8;});
+      ctx.fillStyle=C.mu;ctx.font='500 36px '+B;subL.forEach(function(t){y+=40;ctx.fillText(t,72,y);y+=8;});
     }
     var lg=C.logo;
     if(lg&&lg.complete&&lg.naturalWidth){var lh=70,lw=lg.naturalWidth*lh/lg.naturalHeight;ctx.drawImage(lg,72,W-60-lh,lw,lh);}
