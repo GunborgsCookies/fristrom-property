@@ -445,6 +445,15 @@ h2.dh.lage{margin-bottom:8px}
 .skip:focus{left:8px}
 main:focus{outline:none}
 .dh{margin:0 0 12px;font-size:1.35rem}
+.lgh{margin:0 0 40px}.lgh details{border-bottom:1px solid var(--line)}.lgh details:first-of-type{border-top:2px solid var(--fg)}
+.lgh summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0;font-weight:700;font-size:17px}
+.lgh summary::-webkit-details-marker{display:none}
+.lgh summary small{font-weight:500;color:var(--muted);font-size:14px;margin-left:10px}
+.lgh summary::after{content:"+";font-size:22px;font-weight:400;color:var(--muted)}
+.lgh details[open] summary::after{content:"–"}
+.lgh .lb{padding:0 0 18px}.lgh .lb .dfacts{border-top:1px solid var(--line);display:block}
+.plan{margin:0 0 40px}.plan img{display:block;max-width:100%;height:auto;border:1px solid var(--line)}
+
 .dmain .ddesc{margin:0 0 36px;font-size:17px;line-height:1.65}
 .dmain .dfacts{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
 .dmain .loc{margin-top:44px}
@@ -844,6 +853,7 @@ footer .soc .socic{margin-left:-6px}
               <label>Våningsplan<input id="o_floor" placeholder="T.ex. 4 eller 1½ plan"></label>
               <label class="full">Annonsen visas till<input id="o_until" type="date"></label>
               <label class="full">Beskrivning (valfri)<textarea id="o_desc" placeholder="Kort text som visas på objektsidan"></textarea></label>
+              <label class="full">Lägenheter (valfritt, en per rad: Namn | Storlek m² | Rum | Hyra kr | Status)<textarea id="o_units" placeholder="Lägenhet 1 | 45 | 2 rum och kök | 5500 | Renovering pågår" style="min-height:80px"></textarea></label>
               <label class="full">Fler fakta (valfritt, en per rad)<textarea id="o_extra" placeholder="Bostadstyp: Villa&#10;Byggår: 1965" style="min-height:80px"></textarea></label>
             </div>
           </fieldset>
@@ -1204,7 +1214,7 @@ footer .soc .socic{margin-left:-6px}
 <div class="wrap fcopy">© <span id="cyear">2026</span> Friström Development AB</div>
 </footer>
 
-<script type="application/json" id="listings-data">{"updated": 0, "listings": [{"id": "saxdalen", "slug": "saxdalen", "type": "rent", "state": "soon", "title": "Jan Hans väg 14", "city": "Saxdalen", "where": "Saxdalen, Ludvika kommun", "address": "Jan Hans väg 14", "lat": 60.1459244, "lng": 14.9832306, "size": 132, "rooms": 6, "plot": "610 m² tomt", "status": "Kommer att hyras ut", "desc": "Villa i Saxdalen på två plan med fem sovrum, två badrum, tvättstuga och garage. Öppen planlösning med kök, matplats och stort vardagsrum. 132 m² boarea och 610 m² tomt. Tvättmaskin, torktumlare och diskmaskin ingår. Huset renoveras just nu.", "image": "@after", "before": "@before", "gallery": ["img-323c8b8f2a.jpg", "img-12e63f4dc8.jpg", "img-213b446e36.jpg", "img-40fd1836fe.jpg"], "extra": [["Bostadstyp", "Villa"], ["Sovrum", "5"], ["Våningar", "2"], ["Garage", "Ja"], ["Tvättstuga", "Ja"], ["Utrustning", "Tvättmaskin, torktumlare och diskmaskin"], ["Badrum/WC", "2"], ["Husdjur", "Tillåtet"], ["Rökning", "Ej tillåten"], ["Brandvarnare", "Ja"], ["Hyra", "Kallhyra. Du står själv för uppvärmning och hushållsel"], ["Hyresvärd", "Friström Development AB"]], "included": [["Gräsklippare", "Bensin står hyresgästen för"], ["Snöskyffel samt borste", ""]], "excluded": ["Hemförsäkring", "Elabonnemang och uppvärmning", "Sophämtning", "Vatten", "TV-abonnemang och bredband", "Snöskottning och sandning"]}, {"id": "malmslagarvagen", "slug": "malmslagarvagen", "type": "rent", "state": "soon", "title": "Malmslagarvägen 18", "city": "Saxdalen", "where": "Saxdalen, Ludvika kommun", "address": "Malmslagarvägen 18", "lat": 60.1525417, "lng": 14.9727457, "size": 144, "rooms": 6, "plot": "1 084 m² tomt", "built": "1977", "status": "Kommer att hyras ut", "desc": "Villa i Saxdalen, Ludvika kommun, byggd 1977, med 144 m² boarea och 1 084 m² tomt. Entréplanet har öppen planlösning med kök, matplats och vardagsrum, ett sovrum och badrum. I källarplanet finns ytterligare fyra sovrum, WC, tvättstuga och bastu. Huset ligger i ett villaområde, cirka 800 meter till service. Huset har tvättmaskin, torktumlare och diskmaskin. Hyran är en kallhyra, så du står själv för uppvärmning och hushållsel. Friström hyr ut huset i första hand. Anmäl intresse så hör vi av oss när bostaden är aktuell.", "image": "img-5bf87f290e.jpg", "gallery": ["img-45c3b7e7c3.jpg", "img-92c0421f46.jpg", "img-e4ffb544d2.jpg", "img-e39f4fb112.jpg", "img-30be46dbbf.jpg", "img-a1369e2857.jpg", "img-6827794bd2.jpg", "img-3e5fcd4925.jpg", "img-dbec08d66f.jpg", "img-c6c6fbc710.jpg", "img-b8fc8c88a6.jpg", "img-eb18385ec6.jpg", "img-90dfa64a51.jpg", "img-c3c3342a28.jpg", "img-e6faf2913e.jpg", "img-a66af139fa.jpg", "img-cc3d4c1f42.jpg", "img-b3119e8160.jpg", "img-84cd24f660.jpg", "img-7e4e494d1b.jpg"], "extra": [["Bostadstyp", "Villa"], ["Sovrum", "5"], ["Våningar", "2"], ["Tvättstuga", "Ja"], ["Utrustning", "Tvättmaskin, torktumlare och diskmaskin"], ["Bastu", "Ja"], ["Renoverad", "2027"], ["Husdjur", "Tillåtet"], ["Rökning", "Ej tillåten"], ["Brandvarnare", "Ja"], ["Hyra", "Kallhyra. Du står själv för uppvärmning och hushållsel"], ["Hyresvärd", "Friström Development AB"]], "included": [["Gräsklippare", "Bensin står hyresgästen för"], ["Snöskyffel samt borste", ""]], "excluded": ["Hemförsäkring", "Elabonnemang och uppvärmning", "Sophämtning", "Vatten", "TV-abonnemang och bredband", "Snöskottning och sandning"]}, {"id": "hyttvagen-9", "slug": "hyttvagen-9", "type": "rent", "state": "renov", "title": "Hyttvägen 9", "city": "Sunnansjö", "where": "Sunnansjö", "address": "Hyttvägen 9", "price": null, "size": null, "rooms": null, "plot": "", "status": "4 lägenheter · 2 rum och kök", "desc": "Mer information och bilder kommer inom kort. Anmäl intresse så hör vi av oss när bostaden är aktuell.", "image": "img-hyttvagen9.jpg", "before": "", "gallery": [], "extra": [["Bostadstyp", "Flerfamiljshus"], ["Antal lägenheter", "4"], ["Lägenhetstyp", "2 rum och kök"], ["Storlek", "Varierande"], ["Hyresvärd", "Friström Development AB"]], "lat": 60.21299, "lng": 14.96053}]}</script>
+<script type="application/json" id="listings-data">{"updated": 0, "listings": [{"id": "saxdalen", "slug": "saxdalen", "type": "rent", "state": "soon", "title": "Jan Hans väg 14", "city": "Saxdalen", "where": "Saxdalen, Ludvika kommun", "address": "Jan Hans väg 14", "lat": 60.1459244, "lng": 14.9832306, "size": 132, "rooms": 6, "plot": "610 m² tomt", "status": "Kommer att hyras ut", "desc": "Villa i Saxdalen på två plan med fem sovrum, två badrum, tvättstuga och garage. Öppen planlösning med kök, matplats och stort vardagsrum. 132 m² boarea och 610 m² tomt. Tvättmaskin, torktumlare och diskmaskin ingår. Huset renoveras just nu.", "image": "@after", "before": "@before", "gallery": ["img-323c8b8f2a.jpg", "img-12e63f4dc8.jpg", "img-213b446e36.jpg", "img-40fd1836fe.jpg"], "extra": [["Bostadstyp", "Villa"], ["Sovrum", "5"], ["Våningar", "2"], ["Garage", "Ja"], ["Tvättstuga", "Ja"], ["Utrustning", "Tvättmaskin, torktumlare och diskmaskin"], ["Badrum/WC", "2"], ["Husdjur", "Tillåtet"], ["Rökning", "Ej tillåten"], ["Brandvarnare", "Ja"], ["Hyra", "Kallhyra. Du står själv för uppvärmning och hushållsel"], ["Hyresvärd", "Friström Development AB"]], "included": [["Gräsklippare", "Bensin står hyresgästen för"], ["Snöskyffel samt borste", ""]], "excluded": ["Hemförsäkring", "Elabonnemang och uppvärmning", "Sophämtning", "Vatten", "TV-abonnemang och bredband", "Snöskottning och sandning"]}, {"id": "malmslagarvagen", "slug": "malmslagarvagen", "type": "rent", "state": "soon", "title": "Malmslagarvägen 18", "city": "Saxdalen", "where": "Saxdalen, Ludvika kommun", "address": "Malmslagarvägen 18", "lat": 60.1525417, "lng": 14.9727457, "size": 144, "rooms": 6, "plot": "1 084 m² tomt", "built": "1977", "status": "Kommer att hyras ut", "desc": "Villa i Saxdalen, Ludvika kommun, byggd 1977, med 144 m² boarea och 1 084 m² tomt. Entréplanet har öppen planlösning med kök, matplats och vardagsrum, ett sovrum och badrum. I källarplanet finns ytterligare fyra sovrum, WC, tvättstuga och bastu. Huset ligger i ett villaområde, cirka 800 meter till service. Huset har tvättmaskin, torktumlare och diskmaskin. Hyran är en kallhyra, så du står själv för uppvärmning och hushållsel. Friström hyr ut huset i första hand. Anmäl intresse så hör vi av oss när bostaden är aktuell.", "image": "img-5bf87f290e.jpg", "gallery": ["img-45c3b7e7c3.jpg", "img-92c0421f46.jpg", "img-e4ffb544d2.jpg", "img-e39f4fb112.jpg", "img-30be46dbbf.jpg", "img-a1369e2857.jpg", "img-6827794bd2.jpg", "img-3e5fcd4925.jpg", "img-dbec08d66f.jpg", "img-c6c6fbc710.jpg", "img-b8fc8c88a6.jpg", "img-eb18385ec6.jpg", "img-90dfa64a51.jpg", "img-c3c3342a28.jpg", "img-e6faf2913e.jpg", "img-a66af139fa.jpg", "img-cc3d4c1f42.jpg", "img-b3119e8160.jpg", "img-84cd24f660.jpg", "img-7e4e494d1b.jpg"], "extra": [["Bostadstyp", "Villa"], ["Sovrum", "5"], ["Våningar", "2"], ["Tvättstuga", "Ja"], ["Utrustning", "Tvättmaskin, torktumlare och diskmaskin"], ["Bastu", "Ja"], ["Renoverad", "2027"], ["Husdjur", "Tillåtet"], ["Rökning", "Ej tillåten"], ["Brandvarnare", "Ja"], ["Hyra", "Kallhyra. Du står själv för uppvärmning och hushållsel"], ["Hyresvärd", "Friström Development AB"]], "included": [["Gräsklippare", "Bensin står hyresgästen för"], ["Snöskyffel samt borste", ""]], "excluded": ["Hemförsäkring", "Elabonnemang och uppvärmning", "Sophämtning", "Vatten", "TV-abonnemang och bredband", "Snöskottning och sandning"]}, {"id": "hyttvagen-9", "slug": "hyttvagen-9", "type": "rent", "state": "renov", "title": "Hyttvägen 9", "city": "Sunnansjö", "where": "Sunnansjö", "address": "Hyttvägen 9", "price": null, "size": null, "rooms": null, "plot": "", "status": "4 lägenheter · 2 rum och kök", "desc": "Mer information och bilder kommer inom kort. Anmäl intresse så hör vi av oss när bostaden är aktuell.", "image": "img-hyttvagen9.jpg", "before": "", "gallery": [], "extra": [["Bostadstyp", "Flerfamiljshus"], ["Antal lägenheter", "4"], ["Lägenhetstyp", "2 rum och kök"], ["Storlek", "Varierande"], ["Hyresvärd", "Friström Development AB"]], "lat": 60.21299, "lng": 14.96053, "units": [{"name": "Lägenhet 1", "size": "", "rooms": "2 rum och kök", "rent": "", "status": "Renovering pågår"}, {"name": "Lägenhet 2", "size": "", "rooms": "2 rum och kök", "rent": "", "status": "Renovering pågår"}, {"name": "Lägenhet 3", "size": "", "rooms": "2 rum och kök", "rent": "", "status": "Renovering pågår"}, {"name": "Lägenhet 4", "size": "", "rooms": "2 rum och kök", "rent": "", "status": "Renovering pågår"}]}]}</script>
 <script>
 var IMG_AFTER=document.getElementById('ba-after').getAttribute('src');
 var IMG_BEFORE=document.getElementById('ba-before').getAttribute('src');
@@ -1455,6 +1465,18 @@ function inclHtml(l){
   if(x.length)h+='<h2 class="dh">Ingår inte i hyran</h2><p class="dnote">Ordnas och bekostas av dig som hyresgäst:</p><ul class="incl">'+x.map(function(f){return '<li>'+esc(f)+'</li>';}).join('')+'</ul>';
   return h;
 }
+function unitsHtml(l){
+  var u=(l.units||[]).filter(function(x){return x&&x.name;}),s='';
+  if(u.length){
+    s='<h2 class="dh">Lägenheter i huset</h2><div class="lgh">'+u.map(function(x){
+      var r='';function row(a,b){if(b!==''&&b!=null)r+='<div><dt>'+a+'</dt><dd>'+esc(b)+'</dd></div>';}
+      row('Storlek',x.size?x.size+' m²':'');row('Rum',x.rooms||'');row('Hyra',x.rent?Number(x.rent).toLocaleString('sv-SE')+' kr/mån':'');row('Status',x.status||'');
+      return '<details><summary><span>'+esc(x.name)+(x.rooms?'<small>'+esc(x.rooms)+'</small>':'')+'</span></summary><div class="lb"><dl class="dfacts">'+r+'</dl></div></details>';
+    }).join('')+'</div>';
+  }
+  if(l.plan)s+='<h2 class="dh">Planritning</h2><div class="plan"><img src="'+esc(l.plan)+'" alt="Planritning '+esc(l.title)+'" loading="lazy"></div>';
+  return s;
+}
 function amenHtml(l){
   var am=detailRows(l).filter(function(f){return AMEN.test(f[0]);});
   if(!am.length)return '';
@@ -1524,18 +1546,18 @@ function showDetail(l){
     pic+keyHtml(l)+
     '<div class="dcols"><div class="dmain">'+
     (l.desc?'<h2 class="dh">Om bostaden</h2><p class="ddesc">'+esc(l.desc)+'</p>':'')+
-    amenHtml(l)+rulesHtml(l)+inclHtml(l)+'<h2 class="dh">Uthyrningsdetaljer</h2><div class="dpanel"><dl class="dfacts">'+rows+'</dl></div>'+locHtml(l)+ba+'</div>'+
+    unitsHtml(l)+amenHtml(l)+rulesHtml(l)+inclHtml(l)+'<h2 class="dh">Uthyrningsdetaljer</h2><div class="dpanel"><dl class="dfacts">'+rows+'</dl></div>'+locHtml(l)+ba+'</div>'+
     '<aside class="dside"><div class="dcard"><div class="dstate'+(st==='renov'?' renov':'')+'">'+lab+'</div>'+
     '<div class="dprice">'+esc(price)+(l.price==null?'<small>Kontakta oss för mer information</small>':'')+'</div>'+
     interestHtml(l)+'</div></aside></div></div>';
   document.getElementById('admin').hidden=true;
-  el.hidden=false;document.getElementById('start').hidden=true;window.scrollTo(0,0);
+  el.hidden=false;document.getElementById('start').hidden=true;window.scrollTo({top:0,left:0,behavior:'instant'});setTimeout(function(){window.scrollTo({top:0,left:0,behavior:'instant'});},80);
 }
 function route(){
   var h=location.hash.slice(1),l=null;
   document.getElementById('integritet').hidden=true;document.getElementById('hyresgast').hidden=true;
-  if(h==='hyresgast'){document.getElementById('start').hidden=true;document.getElementById('detalj').hidden=true;document.getElementById('admin').hidden=true;document.getElementById('hyresgast').hidden=false;window.scrollTo(0,0);return;}
-  if(h==='integritet'){document.getElementById('start').hidden=true;document.getElementById('detalj').hidden=true;document.getElementById('admin').hidden=true;document.getElementById('integritet').hidden=false;window.scrollTo(0,0);return;}
+  if(h==='hyresgast'){document.getElementById('start').hidden=true;document.getElementById('detalj').hidden=true;document.getElementById('admin').hidden=true;document.getElementById('hyresgast').hidden=false;window.scrollTo({top:0,left:0,behavior:'instant'});return;}
+  if(h==='integritet'){document.getElementById('start').hidden=true;document.getElementById('detalj').hidden=true;document.getElementById('admin').hidden=true;document.getElementById('integritet').hidden=false;window.scrollTo({top:0,left:0,behavior:'instant'});return;}
   if(h==='admin'||h.indexOf('admin-')===0){showAdmin(h);return;}
   document.getElementById('admin').hidden=true;
   if(h.indexOf('objekt-')===0)l=LISTINGS.filter(function(x){return !x.example&&pageKey(x)&&'objekt-'+pageKey(x)===h;})[0]||null;
@@ -1608,7 +1630,7 @@ var LOGO_DARK='img-e4b5486d36.png',LOGO_LIGHT='img-f912b2d308.png';
     $('a-login').hidden=inn;$('al-out').hidden=!inn;
     var nt=document.querySelector('#admin .a-note');if(nt)nt.hidden=!inn;
     var nv=document.querySelector('#admin .a-tabs');if(nv)nv.hidden=!inn;
-    if(!inn){['objekt','fakt','kopia'].forEach(function(k){$('p-'+k).hidden=true;});window.scrollTo(0,0);return;}
+    if(!inn){['objekt','fakt','kopia'].forEach(function(k){$('p-'+k).hidden=true;});window.scrollTo({top:0,left:0,behavior:'instant'});return;}
     var tab=h==='admin-fakturor'?'fakt':(h==='admin-kopia'?'kopia':'objekt');
     ['objekt','fakt','kopia'].forEach(function(k){
       $('p-'+k).hidden=(k!==tab);
@@ -1616,7 +1638,7 @@ var LOGO_DARK='img-e4b5486d36.png',LOGO_LIGHT='img-f912b2d308.png';
     });
     if(tab==='objekt'&&$('o-form').hidden)renderOList();
     if(tab==='fakt')setTimeout(ifit,0);
-    window.scrollTo(0,0);
+    window.scrollTo({top:0,left:0,behavior:'instant'});
   }
   window.showAdmin=showAdmin;
 
@@ -1687,13 +1709,15 @@ var LOGO_DARK='img-e4b5486d36.png',LOGO_LIGHT='img-f912b2d308.png';
     $('o_plot').value=l?(l.plot||''):'';
     $('o_nr').value=l?(l.nr||''):'';$('o_from').value=l?(l.from||''):'';$('o_built').value=l?(l.built||''):'';$('o_floor').value=l?(l.floor||''):'';$('o_until').value=l?(l.until||''):'';
     $('o_desc').value=l?(l.desc||''):'';
+    $('o_units').value=l&&l.units?l.units.map(function(x){return [x.name,x.size||'',x.rooms||'',x.rent||'',x.status||''].join(' | ');}).join('\n'):'';
     $('o_extra').value=l&&l.extra?l.extra.map(function(r){return r[0]+': '+r[1];}).join('\n'):'';
     oImg={image:l?l.image||'':'',before:l?l.before||'':'',gallery:l&&l.gallery?l.gallery.slice():[]};
     setThumbs();
-    window.scrollTo(0,0);
+    window.scrollTo({top:0,left:0,behavior:'instant'});
   }
-  function closeForm(){$('o-form').hidden=true;$('o-list').hidden=false;oEditing='';renderOList();window.scrollTo(0,0);}
+  function closeForm(){$('o-form').hidden=true;$('o-list').hidden=false;oEditing='';renderOList();window.scrollTo({top:0,left:0,behavior:'instant'});}
   function numOrNull(v,dec){var s=String(v||'').replace(/\s/g,'').replace(',','.');if(s==='')return null;var n=dec?parseFloat(s):parseInt(s,10);return isFinite(n)?n:null;}
+  function parseUnits(t){return String(t).split('\n').map(function(r){var p=r.split('|').map(function(s){return s.trim();});return p[0]?{name:p[0],size:p[1]||'',rooms:p[2]||'',rent:p[3]||'',status:p[4]||''}:null;}).filter(Boolean);}
   function parseExtra(t){
     return String(t||'').split('\n').map(function(r){var i=r.indexOf(':');return i>0?[r.slice(0,i).trim(),r.slice(i+1).trim()]:null;}).filter(function(r){return r&&r[0]&&r[1];});
   }
@@ -1706,7 +1730,7 @@ var LOGO_DARK='img-e4b5486d36.png',LOGO_LIGHT='img-f912b2d308.png';
     var obj={id:id,slug:(old&&old.slug)||mkSlug(title,id),type:oType,state:$('o_state').value,title:title,city:city,
       where:$('o_where').value.trim()||city,address:$('o_address').value.trim(),price:numOrNull($('o_price').value),
       size:numOrNull($('o_size').value),rooms:numOrNull($('o_rooms').value,true),plot:$('o_plot').value.trim(),nr:$('o_nr').value.trim(),from:$('o_from').value,built:$('o_built').value.trim(),floor:$('o_floor').value.trim(),until:$('o_until').value,
-      status:$('o_status').value.trim(),desc:$('o_desc').value.trim(),image:oImg.image,before:oImg.before,gallery:oImg.gallery,extra:parseExtra($('o_extra').value)};
+      status:$('o_status').value.trim(),desc:$('o_desc').value.trim(),image:oImg.image,before:oImg.before,gallery:oImg.gallery,extra:parseExtra($('o_extra').value),units:parseUnits($('o_units').value),plan:(old&&old.plan)||''};
     var same=old&&old.address===obj.address&&old.where===obj.where&&typeof old.lat==='number'&&typeof old.lng==='number';
     obj.lat=same?old.lat:null;obj.lng=same?old.lng:null;
     if(idx>=0)LISTINGS[idx]=obj;else LISTINGS.unshift(obj);
@@ -1938,7 +1962,7 @@ var LOGO_DARK='img-e4b5486d36.png',LOGO_LIGHT='img-f912b2d308.png';
   $('hist').addEventListener('click',function(e){
     var row=e.target.closest('.hrow');if(!row)return;
     var f=fakturor.filter(function(x){return String(x.nr)===row.dataset.nr;})[0];if(!f)return;
-    if(e.target.closest('[data-open]')){S=JSON.parse(JSON.stringify(f.snap));fillForm();irender();say('imsg','Faktura '+f.nr+' är öppnad.');window.scrollTo(0,0);}
+    if(e.target.closest('[data-open]')){S=JSON.parse(JSON.stringify(f.snap));fillForm();irender();say('imsg','Faktura '+f.nr+' är öppnad.');window.scrollTo({top:0,left:0,behavior:'instant'});}
     if(e.target.closest('[data-paid]')){f.betald=!f.betald;store.set('fr_fakturor',fakturor);renderHist();}
   });
   async function makePdf(){
