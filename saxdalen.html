@@ -1506,7 +1506,7 @@ function factRows(l){
   if(l.where)r.push(['Plats',l.where]);
   return r.concat(l.extra||[]);
 }
-document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.cplink');if(!b)return;var u='https://xn--fristrm-f1a.se/'+b.getAttribute('data-slug'),sp=b.querySelector('span');function ok(){sp.textContent='Kopierad ✓';setTimeout(function(){sp.textContent='Kopiera länk';},2200);}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.cplink');if(!b)return;var u='https://friström.se/'+b.getAttribute('data-slug'),sp=b.querySelector('span');function ok(){sp.textContent='Kopierad ✓';setTimeout(function(){sp.textContent='Kopiera länk';},2200);}
 function fb(){var t=document.createElement('textarea');t.value=u;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();try{document.execCommand('copy');ok();}catch(x){prompt('Kopiera länken:',u);}document.body.removeChild(t);}
 if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(ok,fb);}else fb();});
 function showDetail(l){
