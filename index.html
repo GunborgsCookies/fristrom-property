@@ -1383,6 +1383,7 @@ function interestHtml(l){
   if(l.example||st==='done'||st==='draft')return '<div class="cta" style="margin-top:18px"><a class="btn" href="#kontakt">Kontakta oss</a></div>';
   return '<form class="interest" name="intresse" novalidate><h3>Intresseanmälan</h3><p class="i">'+(rent?'Vill du hyra den här bostaden? Lämna dina uppgifter så kontaktar vi dig'+(st==='active'?'.':' när bostaden är klar.'):'Intresserad av att köpa? Lämna dina uppgifter så hör vi av oss.')+'</p>'+
     '<input type="hidden" name="objekt" value="'+esc(l.title)+'">'+
+    ((l.units||[]).filter(function(x){return x&&x.name;}).length?'<label>Vilken lägenhet är du intresserad av?<select name="lagenhet"><option value="Vet inte än / flera">Vet inte än / flera</option>'+(l.units||[]).filter(function(x){return x&&x.name;}).map(function(x){return '<option value="'+esc(x.name)+'">'+esc(x.name)+'</option>';}).join('')+'</select></label>':'')+
     '<label>Namn<input name="namn" autocomplete="name"></label>'+
     '<div class="two"><label>Telefon<input name="telefon" type="tel" autocomplete="tel"></label><label>E-post<input name="epost" type="email" autocomplete="email"></label></div>'+
     '<label>Meddelande (valfritt)<textarea name="meddelande"></textarea></label>'+
