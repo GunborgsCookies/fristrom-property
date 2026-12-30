@@ -1812,7 +1812,7 @@ var LOGO_DARK='img-e4b5486d36.png',LOGO_LIGHT='img-f912b2d308.png';
     var f=$('i-foto'),old=f.value;
     f.innerHTML=inlPhotos(l).map(function(o){return '<option value="'+esc(o[0])+'">'+esc(o[1])+'</option>';}).join('');
     if(full&&(m==='renov')&&f.options.length>1)f.selectedIndex=1;
-    if(full&&INL_AD[m])f.selectedIndex=0;
+    if(full&&INL_AD[m]){f.selectedIndex=((m==='sok'||m==='nya')&&l&&f.options.length>1)?1:0;}
     if(INL.own&&full)for(var q=0;q<f.options.length;q++)if(f.options[q].value===INL.own)f.selectedIndex=q;
     var f2=$('i-foto2');if(f2){f2.innerHTML=f.innerHTML;var fo=m==='fore';$('i-foto2w').hidden=!fo;
       if(full&&fo){var bi=-1,ai=-1;for(var z=0;z<f.options.length;z++){if(f.options[z].text==='Före-bild')bi=z;if(f.options[z].text==='Huvudbild')ai=z;}
